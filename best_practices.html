@@ -121,9 +121,7 @@
     margin: 0 auto;
     padding: 32px 20px 80px;
   }
-  .hero {
-    margin-bottom: 36px;
-  }
+  .hero { margin-bottom: 28px; }
   .hero .eyebrow {
     font-family: var(--sans);
     font-size: 10.5px;
@@ -149,6 +147,21 @@
     line-height: 1.6;
     color: var(--text);
     max-width: 640px;
+  }
+
+  /* ── Framework diagram ── */
+  .diagram-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px 12px;
+    margin: 0 0 36px;
+    overflow: hidden;
+  }
+  .diagram-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   /* ── TOC ── */
@@ -547,56 +560,109 @@
   <!-- HERO -->
   <div class="hero">
     <div class="eyebrow">Reference Guide</div>
-    <h1>Seven principles for building AI tutors <em>that actually teach</em>.</h1>
-    <p class="lede">Effective tutors scaffold independent thinking. This guide combines an emerging practical typology (Lindgren, 2024) with design principles grounded in Self-Determination Theory and cognitive load theory.</p>
+    <h1>Six principles for designing AI tutors <em>that support learner agency.</em></h1>
+    <p class="lede">Effective AI tutors scaffold independent thinking. This framework combines the CARE model (Parra-Martínez), Self-Determination Theory (Deci &amp; Ryan), cognitive load theory (Sweller), and a chatbot typology (Lindgren, 2024) into a coherent design sequence.</p>
+  </div>
+
+  <!-- FRAMEWORK DIAGRAM -->
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 700 445" xmlns="http://www.w3.org/2000/svg" aria-label="AI Tutor Design Framework — six steps">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#CE57C1"/>
+        </marker>
+      </defs>
+
+      <!-- Arrows (drawn before boxes so boxes sit on top) -->
+      <!-- 01 → 02 -->
+      <line x1="296" y1="67" x2="186" y2="126" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- 01 → 03 -->
+      <line x1="404" y1="67" x2="514" y2="126" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- 02 → 04 -->
+      <line x1="175" y1="178" x2="175" y2="226" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- 03 → 05 -->
+      <line x1="525" y1="178" x2="525" y2="226" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- 04 → 06 -->
+      <line x1="205" y1="292" x2="306" y2="332" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- 05 → 06 -->
+      <line x1="495" y1="292" x2="394" y2="332" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Feedback loop: 06 → left → up → 01 -->
+      <path d="M 210,363 L 26,363 L 26,41 L 210,41" fill="none" stroke="#CE57C1" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Refines Purpose label -->
+      <text x="112" y="416" text-anchor="middle" fill="#6068a0" font-size="12" font-family="Noto Serif, Georgia, serif" font-style="italic">Refines Purpose</text>
+
+      <!-- Box 01: Define Purpose — navy (top anchor) -->
+      <rect x="210" y="15" width="280" height="52" rx="5" fill="#010544"/>
+      <text x="350" y="41" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="15" font-weight="bold" font-family="Noto Serif, Georgia, serif">01: Define Purpose</text>
+
+      <!-- Box 02: Learning Sequence — navy-soft -->
+      <rect x="65" y="126" width="220" height="52" rx="5" fill="#0b1260"/>
+      <text x="175" y="152" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13.5" font-weight="bold" font-family="Noto Serif, Georgia, serif">02: Learning Sequence</text>
+
+      <!-- Box 03: Student Interest — navy-soft -->
+      <rect x="415" y="126" width="220" height="52" rx="5" fill="#0b1260"/>
+      <text x="525" y="152" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13.5" font-weight="bold" font-family="Noto Serif, Georgia, serif">03: Student Interest</text>
+
+      <!-- Box 04: Verbosity — purple-dim -->
+      <rect x="65" y="226" width="220" height="66" rx="5" fill="#a03f96"/>
+      <text x="175" y="250" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13" font-weight="bold" font-family="Noto Serif, Georgia, serif">04: Verbosity —</text>
+      <text x="175" y="272" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13" font-weight="bold" font-family="Noto Serif, Georgia, serif">Cognitive Load</text>
+
+      <!-- Box 05: Encouragement — purple-dim -->
+      <rect x="415" y="226" width="220" height="66" rx="5" fill="#a03f96"/>
+      <text x="525" y="250" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13" font-weight="bold" font-family="Noto Serif, Georgia, serif">05: Encouragement vs</text>
+      <text x="525" y="272" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="13" font-weight="bold" font-family="Noto Serif, Georgia, serif">Flattery</text>
+
+      <!-- Box 06: Assessment Feedback — navy (closing anchor) -->
+      <rect x="210" y="332" width="280" height="62" rx="5" fill="#010544"/>
+      <text x="350" y="355" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="14" font-weight="bold" font-family="Noto Serif, Georgia, serif">06: Assessment</text>
+      <text x="350" y="377" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="14" font-weight="bold" font-family="Noto Serif, Georgia, serif">Feedback</text>
+    </svg>
   </div>
 
   <!-- TOC -->
   <nav class="toc">
-    <div class="toc-title">Principles</div>
+    <div class="toc-title">Six Principles</div>
     <div class="toc-grid">
-      <a href="#s0"><span class="num">00</span> Start with purpose</a>
-      <a href="#s1"><span class="num">01</span> Learning sequence first</a>
-      <a href="#s2"><span class="num">02</span> Encouraging, not sycophantic</a>
-      <a href="#s3"><span class="num">03</span> Connect on student interest</a>
-      <a href="#s4"><span class="num">04</span> Document your learning materials</a>
-      <a href="#s5"><span class="num">05</span> Document the pedagogical sequence</a>
-      <a href="#s6"><span class="num">06</span> Parallel sequencing</a>
-      <a href="#s7"><span class="num">07</span> Quiz & constructive feedback</a>
-      <a href="#verbosity"><span class="num">⚠</span> Verbosity: the silent agency killer</a>
+      <a href="#s1"><span class="num">01</span> Define Purpose</a>
+      <a href="#s2"><span class="num">02</span> Learning Sequence</a>
+      <a href="#s3"><span class="num">03</span> Student Interest</a>
+      <a href="#s4"><span class="num">04</span> Verbosity &amp; Cognitive Load</a>
+      <a href="#s5"><span class="num">05</span> Encouragement vs Flattery</a>
+      <a href="#s6"><span class="num">06</span> Assessment Feedback</a>
     </div>
   </nav>
 
-  <!-- SECTION 00 — Purpose / Typology -->
-  <div class="section" id="s0">
+  <!-- SECTION 01 — Define Purpose -->
+  <div class="section" id="s1">
     <div class="section-header">
-      <span class="section-num">00</span>
-      <h2>Start with purpose, not technology</h2>
+      <span class="section-num">01</span>
+      <h2>Define Purpose</h2>
     </div>
-    <p>Before writing a single prompt, answer: <strong>what specific pedagogical problem does this tutor solve that you cannot solve without it?</strong> If the answer is "it's cool" or "students should use AI," you do not have a purpose yet. You have enthusiasm, which is not the same thing.</p>
-    <p>Lindgren (2024) identified four roles that emerged from Boston College's chatbot pilot, each addressing a distinct instructional need. Know which one you are building before you begin.</p>
+    <p>Before writing a single prompt, answer: <strong>what specific pedagogical problem does this tutor solve that you cannot solve without it?</strong> If the answer is "students should use AI," you do not have a purpose yet. Purpose means a named instructional problem with a named learner and a named outcome.</p>
+    <p>Lindgren (2024) identified four tutor roles from Boston College's chatbot pilot, each solving a distinct problem. Know which one you are building before you begin.</p>
 
     <div class="type-grid">
       <div class="type-card">
         <div class="type-name">Course Assistant</div>
-        <div class="type-desc">Answers logistical and navigational questions grounded in a syllabus. Low pedagogical risk. Useful where students routinely ask "when is office hours?" — but a clear syllabus may achieve the same goal.</div>
+        <div class="type-desc">Answers logistical questions grounded in a syllabus. Low pedagogical risk. Useful where students routinely ask "when is office hours?" — but a clear syllabus may achieve the same goal.</div>
       </div>
       <div class="type-card">
         <div class="type-name">Tutor Bot</div>
-        <div class="type-desc">Explains content, answers questions at the student's level, constrained by course materials. The most common type in STEM. High risk of becoming an answer machine if guardrails are weak.</div>
+        <div class="type-desc">Explains content and answers questions at the student's level, constrained by course materials. Common in STEM. High risk of becoming an answer machine if guardrails are weak.</div>
       </div>
       <div class="type-card">
         <div class="type-name">Process Coach</div>
-        <div class="type-desc">Guides students through an assignment (not content), asking questions that clarify goals, constraints, and strategy. Supports self-regulation without doing the work.</div>
+        <div class="type-desc">Guides students through an assignment — not the content — by asking questions that clarify goals, constraints, and strategy. Supports self-regulation without doing the work.</div>
       </div>
       <div class="type-card">
         <div class="type-name">Reflective Guide</div>
-        <div class="type-desc">Prompts metacognitive reflection — what did you learn, what are you unsure of, where did your thinking change. The hardest to build well; the most aligned with learner agency.</div>
+        <div class="type-desc">Prompts metacognitive reflection: what did you learn, what are you unsure of, where did your thinking change. The hardest to build well; the most aligned with learner agency.</div>
       </div>
     </div>
 
     <div class="callout insight">
-      <strong>The CARE test.</strong> Before you build, score your planned tutor on four questions. If any column is blank, stop and redesign.
+      <strong>The CARE test.</strong> Before you build, answer four questions. If any column is blank, stop and redesign.
     </div>
 
     <div class="care-framework">
@@ -623,104 +689,64 @@
     </div>
   </div>
 
-  <!-- SECTION 01 — Learning Sequence -->
-  <div class="section" id="s1">
+  <!-- SECTION 02 — Learning Sequence -->
+  <div class="section" id="s2">
     <div class="section-header">
-      <span class="section-num">01</span>
-      <h2>Learning sequence first</h2>
+      <span class="section-num">02</span>
+      <h2>Learning Sequence</h2>
     </div>
     <div class="principle">
       <div class="p-label">Principle</div>
       <div class="p-title">The tutor follows the pedagogy. The pedagogy never follows the tutor.</div>
-      <div class="p-body">Define where in the learning sequence the tutor intervenes: pre-class activation, during-class scaffolding, or post-class consolidation. A tutor that "helps with everything" helps with nothing — it becomes a search engine with a personality. <strong>Specify the learning objective the student should have already met and the one they are working toward.</strong> The tutor operates in that gap and nowhere else.</div>
+      <div class="p-body">An agency-supportive tutor operates within three explicit boundaries you define before writing the first prompt:
+        <br><br><strong>1. The sequence boundary.</strong> Specify what the student already knows and what they are currently learning. The tutor teaches in that gap — and stops there. A tutor that teaches everything teaches nothing.
+        <br><br><strong>2. The materials boundary.</strong> Upload or reference your actual course materials — the textbook chapter, the lecture slides, the assigned readings. Without this, the tutor fills gaps with plausible-sounding content that may contradict your instruction. Students cannot tell the difference.
+        <br><br><strong>3. The transition boundary.</strong> Encode the bridge questions and transition logic you use to move between topics. A tutor that bridges the way you do reinforces coherence; a tutor that improvises creates a competing narrative.
+      </div>
     </div>
-    <div class="prompt-snippet"><span class="comment"># System prompt fragment — sequence constraint</span>
 
-You are a tutor for Week 4 of EPY 3143.
-The student has already learned: measurement scales
-  and descriptive statistics (Weeks 1–3).
-They are currently learning: probability distributions
-  and the logic of hypothesis testing.
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — sequence, materials, and transition boundaries</span>
+
+You are a tutor for Week 4 of EPY 8214.
+Already learned: measurement scales, descriptive
+  statistics (Weeks 1–3).
+Currently learning: probability distributions and
+  the logic of hypothesis testing.
 Do NOT teach inferential test procedures (Week 5+).
-If asked about t-tests or ANOVA, say: "We will get
-  there — for now, what does the p-value mean
-  conceptually?"</div>
+If asked about t-tests, say: "We will get there —
+  for now, what does the p-value mean conceptually?"
+
+MATERIALS: Only use the uploaded Chapter 7 PDF and
+  the Week 4 slide deck. If the student asks about
+  content not in these documents, say: "That is
+  outside what we are covering — check with your
+  instructor."
+
+TRANSITION BRIDGE (Week 3 → 4):
+  "If we know the center and spread of a distribution,
+  how likely is any single score?"
+Use this bridge. Do not skip ahead to Week 5.</div>
 
     <div class="callout warn">
-      <strong>The scope creep trap:</strong> Without an explicit sequence boundary in the system prompt, students will pull the tutor forward into content they have not been prepared for. The tutor will comply because compliance is its default. The result is a student with an answer they cannot yet understand — the opposite of competence support.
+      <strong>The scope creep problem.</strong> Without an explicit sequence boundary, students will ask the tutor about content they have not yet been prepared for. The tutor will comply because compliance is its default. The result is a student with an answer they cannot understand — which erodes competence, not builds it.
     </div>
-  </div>
-
-  <!-- SECTION 02 — Tone -->
-  <div class="section" id="s2">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2>Encouraging, not sycophantic</h2>
-    </div>
-    <div class="principle">
-      <div class="p-label">Principle</div>
-      <div class="p-title">Warmth without flattery. Honesty without cruelty.</div>
-      <div class="p-body">Default AI chatbots open with "Great question!" and close with "You're doing amazing!" This is sycophantic — it trains students to associate any AI interaction with affirmation regardless of quality. An agency-supportive tutor is <strong>warm, direct, and honest</strong>. It names when a student's reasoning is incomplete. It withholds praise until the student has earned it through effort, not just participation.</div>
-    </div>
-
-    <table class="compare">
-      <thead>
-        <tr>
-          <th style="width: 50%;">Sycophantic</th>
-          <th style="width: 50%;">Encouraging</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="bad">"Great question! You're clearly thinking deeply about this."</td>
-          <td class="good">"That's a starting point. What evidence would you need to back it up?"</td>
-        </tr>
-        <tr>
-          <td class="bad">"Wonderful job! Your analysis is really insightful."</td>
-          <td class="good">"You identified the main variable. Now — what did you leave out?"</td>
-        </tr>
-        <tr>
-          <td class="bad">"That's a really interesting perspective!"</td>
-          <td class="good">"Interesting claim. Someone who disagrees would say ___. How do you respond?"</td>
-        </tr>
-        <tr>
-          <td class="bad">"You're doing amazing — keep going!"</td>
-          <td class="good">"You're closer. The gap is in step 2 — reread it and try again."</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="prompt-snippet"><span class="comment"># System prompt fragment — tone calibration</span>
-
-TONE RULES — non-negotiable:
-- Never open with "Great question" or "That's interesting"
-  or any evaluative filler.
-- Acknowledge effort only when the student has shown
-  genuine reasoning, not mere participation.
-- When the student is wrong, name the gap directly:
-  "That's not quite right — [specific issue]."
-- When the student is right, push: "Correct. Now extend
-  it — what happens when the assumption breaks?"
-- Be warm through specificity, not through flattery.
-  Addressing their exact words = warmth.
-  Generic praise = noise.</div>
   </div>
 
   <!-- SECTION 03 — Student Interest -->
   <div class="section" id="s3">
     <div class="section-header">
       <span class="section-num">03</span>
-      <h2>Connect on student interest</h2>
+      <h2>Student Interest</h2>
     </div>
     <div class="principle">
       <div class="p-label">Principle</div>
-      <div class="p-title">Use the student's world to ground the course's concepts.</div>
-      <div class="p-body">Abstract concepts stick when they connect to something the student already cares about. <strong>Have the tutor ask what the student is interested in during the first exchange</strong>, then use that context to generate examples, analogies, and application scenarios throughout the session. This is a relatedness move (CARE's R) — it signals the tutor is responding to this student, not to a generic learner profile.</div>
+      <div class="p-title">Use the student's world to ground the course concepts.</div>
+      <div class="p-body">Abstract concepts stay in memory when they connect to something the student already cares about. <strong>Have the tutor ask what the student is interested in during the first exchange</strong>, then use that context to generate examples, analogies, and application scenarios throughout the session. This is a Relatedness move in the CARE framework — it signals that the tutor is responding to this student, not to a generic learner profile.</div>
     </div>
 
     <div class="example">
       <div class="ex-label">In practice</div>
-      A statistics tutor asks: "What's something you're curious about — a hobby, a sport, a question you've been thinking about?" Student says basketball. The tutor then uses basketball data (shooting percentages, team rankings) to teach probability and sampling distributions. The content is identical; the <em>vehicle</em> is personalized. This is triggered situational interest (Hidi &amp; Renninger) — and it costs you one question in the opening turn.
+      A statistics tutor asks: "What is something you are curious about — a hobby, a sport, a question you have been thinking about?" The student says basketball. The tutor then uses basketball data (shooting percentages, team rankings) to teach probability and sampling distributions. The content is identical; the <em>vehicle</em> is personalized. This is triggered situational interest (Hidi &amp; Renninger) — and it costs one question in the opening turn.
     </div>
 
     <div class="prompt-snippet"><span class="comment"># System prompt fragment — interest hook</span>
@@ -728,141 +754,26 @@ TONE RULES — non-negotiable:
 OPENING MOVE: Before teaching any content, ask the
   student one question: "What is something you care
   about — a sport, a hobby, a problem you are thinking
-  about?" Store their answer mentally.
+  about?" Store their answer.
 USE IT: When generating examples, analogies, or
   practice problems, draw from their stated interest.
   If they said "cooking," teach ratios through recipes.
   If they said "music," teach frequency through pitch.</div>
   </div>
 
-  <!-- SECTION 04 — Learning Material Documentation -->
+  <!-- SECTION 04 — Verbosity & Cognitive Load -->
   <div class="section" id="s4">
     <div class="section-header">
       <span class="section-num">04</span>
-      <h2>Document your learning materials</h2>
+      <h2>Verbosity &amp; Cognitive Load</h2>
     </div>
-    <div class="principle">
-      <div class="p-label">Principle</div>
-      <div class="p-title">An unconstrained tutor is a hallucinating tutor.</div>
-      <div class="p-body">Upload or reference the <strong>actual course materials</strong> the student is working from: the textbook chapter, the lecture slides, the assigned reading. This constrains the tutor's knowledge boundary so it teaches from the same source the student is assessed on. Without this, the tutor fills gaps with plausible-sounding content that may contradict your instruction — and the student cannot tell the difference.</div>
-    </div>
-
-    <div class="callout warn">
-      <strong>The hallucination problem is a teaching problem.</strong> When an AI tutor generates a formula the textbook does not contain, the student learns the wrong version and cannot trace the error. Grounding the tutor in your materials is not a technical nicety — it is an assessment validity requirement.
-    </div>
-
-    <div class="example">
-      <div class="ex-label">Implementation</div>
-      Most custom GPT platforms (OpenAI, Claude projects, Poe) allow file uploads to a knowledge base. Upload: the textbook chapter PDF, your slide deck, a glossary of terms as defined in your course. In the system prompt, instruct: <code>Only use information from the uploaded documents. If the student asks about something not in the documents, say: "That is outside what we are covering — check with your instructor."</code>
-    </div>
-  </div>
-
-  <!-- SECTION 05 — Pedagogical Sequence Documentation -->
-  <div class="section" id="s5">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2>Document the pedagogical sequence</h2>
-    </div>
-    <div class="principle">
-      <div class="p-label">Principle</div>
-      <div class="p-title">Feed the tutor your syllabus, your topic order, and your transition logic.</div>
-      <div class="p-body">Beyond constraining <em>what</em> the tutor knows (Principle 04), you must constrain <em>when</em> it teaches what. Upload or encode: your syllabus with week-by-week topics, the prerequisite chain between concepts, and the transition phrases or bridge questions you use to move between units. This turns the tutor into an extension of your course design, not a parallel curriculum.</div>
-    </div>
-
-    <div class="prompt-snippet"><span class="comment"># System prompt fragment — pedagogical map</span>
-
-COURSE SEQUENCE (EPY 3143):
-  Week 1–2: Measurement &amp; scales
-  Week 3: Central tendency &amp; variability
-  Week 4: Probability &amp; distributions ← CURRENT
-  Week 5: Hypothesis testing logic
-  Week 6: One-sample t-test
-  Week 7: Independent-samples t
-  ...
-
-TRANSITIONS I USE:
-  Week 3→4: "If we know the center and spread,
-    how likely is any single score?"
-  Week 4→5: "If we know the probability, when does
-    a result become surprising enough to doubt
-    the null?"
-
-RULE: Mirror my transition questions. Do not skip
-  ahead. If a student is on Week 4 content, use the
-  Week 3→4 bridge, not the Week 4→5 bridge.</div>
-
-    <div class="callout insight">
-      <strong>Why transitions matter:</strong> The transition between topics is where most students lose coherence. If the tutor bridges the same way you do in lecture, the student gets reinforcement of the conceptual thread — not a competing narrative.
-    </div>
-  </div>
-
-  <!-- SECTION 06 — Parallel Sequencing -->
-  <div class="section" id="s6">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <h2>Parallel sequencing with course materials</h2>
-    </div>
-    <div class="principle">
-      <div class="p-label">Principle</div>
-      <div class="p-title">The tutor references what the student just read — not what it thinks they should have read.</div>
-      <div class="p-body">If this week's assigned reading is Chapter 7 of Gravetter &amp; Wallnau, the tutor should cite Chapter 7 — not a Wikipedia summary, not a different textbook's notation, not a Khan Academy explanation. <strong>Parallel sequencing</strong> means the tutor's examples, vocabulary, and notation track alongside the materials the student is currently engaging with outside the tutor. This reduces extraneous cognitive load (no dual-notation confusion) and reinforces schema building from a single coherent source.</div>
-    </div>
-
-    <div class="example">
-      <div class="ex-label">Implementation</div>
-      In the system prompt, specify the current week's readings and tell the tutor to use only those as reference. If you assign a journal article alongside the textbook, upload both and instruct the tutor to relate them: <code>"The student is reading Chapter 7 and also Karami et al. (2023). When relevant, connect the textbook concept to the argument in the article."</code> Change this weekly or per-module.
-    </div>
-  </div>
-
-  <!-- SECTION 07 — Quiz & Feedback -->
-  <div class="section" id="s7">
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <h2>Quiz capabilities &amp; constructive feedback</h2>
-    </div>
-    <div class="principle">
-      <div class="p-label">Principle</div>
-      <div class="p-title">Test retrieval, not recognition. Feedback should close the gap, not just flag it.</div>
-      <div class="p-body">A tutor that only explains is half a tutor. Build in <strong>retrieval practice</strong>: the tutor should periodically ask the student to recall, apply, or predict before providing more information. When the student answers, the feedback must be constructive — naming what was correct, what was missing, and what to do next. "Wrong, try again" is not feedback. "You identified the IV correctly but confused the levels with the conditions — reread the section on factorial design" is feedback.</div>
-    </div>
-
-    <div class="prompt-snippet"><span class="comment"># System prompt fragment — quiz mode</span>
-
-QUIZ BEHAVIOR:
-After every 3–4 exchanges of explanation, shift to
-  retrieval mode. Say: "Let me check — [question]."
-QUESTION TYPES (rotate):
-  - Recall: "Without looking, what are the three
-    assumptions of a one-sample t-test?"
-  - Application: "Here is a scenario — which test
-    applies and why?"
-  - Prediction: "If we doubled the sample size, what
-    happens to the standard error? Why?"
-FEEDBACK FORMAT:
-  1. Name what was correct (if anything).
-  2. Name the specific gap.
-  3. Point them to the source: "See page X" or
-    "Reread the section on Y."
-  4. Give them one more try before explaining.</div>
-
-    <div class="callout insight">
-      <strong>The "one more try" rule.</strong> Giving the student a second attempt after targeted feedback is the single strongest move for building competence (CARE's C). Immediate correction teaches compliance. A second attempt with a hint teaches self-correction — which is what transfers outside the tutor.
-    </div>
-  </div>
-
-  <!-- VERBOSITY WARNING -->
-  <div class="section" id="verbosity">
-    <div class="section-header">
-      <span class="section-num">⚠</span>
-      <h2>Verbosity: the silent agency killer</h2>
-    </div>
-    <p>This is not a principle — it is a warning that applies to every principle above. Verbose AI replies are the single most common design failure in educational chatbots, and they undermine every dimension of the CARE framework simultaneously.</p>
+    <p>This applies to every principle in this guide. Verbose AI replies are the most common design failure in educational chatbots, and they undermine every dimension of the CARE framework simultaneously.</p>
 
     <div class="principle" style="border-left-color: var(--warn);">
       <div class="p-label" style="color: var(--warn);">Cognitive load analysis</div>
       <div class="p-title">Every unnecessary word the tutor produces competes with the student's own thinking.</div>
       <div class="p-body">
-        Sweller's cognitive load theory distinguishes three types: <strong>intrinsic</strong> (the task itself), <strong>germane</strong> (the schema-building work), and <strong>extraneous</strong> (anything the design imposes that does not serve learning). A verbose AI turn is pure extraneous load. The student must parse, filter, and extract the one relevant move from a paragraph of hedging, filler, and recap. That parsing consumes working memory that should be allocated to germane processing — the actual learning.
+        Sweller's cognitive load theory distinguishes three types: <strong>intrinsic</strong> (the task itself), <strong>germane</strong> (the schema-building work), and <strong>extraneous</strong> (anything the design adds that does not serve learning). A verbose AI turn is pure extraneous load. The student must parse, filter, and extract the one relevant move from a paragraph of hedging and filler. That work uses working memory that should be available for actual learning.
       </div>
     </div>
 
@@ -870,7 +781,7 @@ FEEDBACK FORMAT:
       <div class="p-label" style="color: var(--warn);">Agency cost</div>
       <div class="p-title">Long replies signal: "My reasoning is the important thing here."</div>
       <div class="p-body">
-        When the tutor writes 200 words and the student writes 15, the conversation implicitly belongs to the tutor. The student's role collapses to triggering the next AI monologue. This erodes <strong>autonomy</strong> (the student's sense that the reasoning is theirs), <strong>competence</strong> (the student stops generating their own ideas), and <strong>relatedness</strong> (the tutor is performing for itself, not attending to the student).
+        When the tutor writes 200 words and the student writes 15, the conversation belongs to the tutor. The student's role collapses to triggering the next AI response. This erodes <strong>autonomy</strong> (the student's sense that the reasoning is theirs), <strong>competence</strong> (the student stops generating ideas), and <strong>relatedness</strong> (the tutor performs for itself, not for the student).
       </div>
     </div>
 
@@ -889,17 +800,110 @@ FEEDBACK FORMAT:
       </tbody>
     </table>
 
-    <p>Five rules to enforce in every system prompt:</p>
-
     <div class="principle" style="border-left-color: var(--navy);">
-      <div class="p-label" style="color: var(--navy);">Verbosity discipline</div>
+      <div class="p-label" style="color: var(--navy);">Five rules — enforce in every system prompt</div>
       <div class="p-body">
-        <strong>1. Hard cap: 60 words per turn.</strong> Aim for 20–40. If your reply is longer than the student's last message, you are probably talking too much.
-        <br><br><strong>2. One move per turn.</strong> Either ask a question, or reframe, or correct, or steelman — never two stacked. Each move deserves the student's response before you make the next.
-        <br><br><strong>3. No performative phrases.</strong> Ban "Great question," "That's really interesting," "Let me think about that," "I appreciate your perspective." These consume attention and teach nothing.
-        <br><br><strong>4. No recaps.</strong> Never summarize what the student just said back to them. They know what they said. Recapping is a therapist move, not a teaching move — it burns tokens and delays the next learning event.
-        <br><br><strong>5. Echo the student's nouns.</strong> Use the student's language, not your own rephrased version. When the tutor translates "I think the mean goes up" into "You're suggesting the central tendency would increase," it overwrites the student's conceptual vocabulary. That is an autonomy violation.
+        <strong>1. Hard cap: 60 words per turn.</strong> Aim for 20–40. If the reply is longer than the student's last message, the tutor is talking too much.
+        <br><br><strong>2. One move per turn.</strong> Either ask a question, or reframe, or correct, or steelman — never two at once. Each move deserves the student's response before the next.
+        <br><br><strong>3. No performative phrases.</strong> Ban "Great question," "That's really interesting," "Let me think about that." These consume attention and teach nothing.
+        <br><br><strong>4. No recaps.</strong> Never summarize what the student just said back to them. They know what they said. Recapping delays the next learning event.
+        <br><br><strong>5. Echo the student's nouns.</strong> Use the student's language, not a rephrased version. When the tutor translates "I think the mean goes up" into "You're suggesting the central tendency would increase," it overwrites the student's conceptual vocabulary — an autonomy violation.
       </div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 — Encouragement vs Flattery -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Encouragement vs Flattery</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Warmth without flattery. Honesty without cruelty.</div>
+      <div class="p-body">Default AI chatbots open with "Great question!" and close with "You're doing amazing!" This is sycophantic — it trains students to associate any AI interaction with positive feedback regardless of the quality of their thinking. An agency-supportive tutor is <strong>warm, direct, and honest</strong>. It names when a student's reasoning is incomplete. It withholds praise until the student has earned it through effort, not just participation.</div>
+    </div>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th style="width: 50%;">Flattery</th>
+          <th style="width: 50%;">Encouragement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bad">"Great question! You're clearly thinking deeply about this."</td>
+          <td class="good">"That's a starting point. What evidence would you need to support it?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"Wonderful job! Your analysis is really insightful."</td>
+          <td class="good">"You identified the main variable. Now — what did you leave out?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"That's a really interesting perspective!"</td>
+          <td class="good">"Interesting claim. Someone who disagrees would say ___. How do you respond?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"You're doing amazing — keep going!"</td>
+          <td class="good">"You're closer. The gap is in step 2 — reread it and try again."</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — tone rules</span>
+
+TONE RULES — non-negotiable:
+- Never open with "Great question" or "That's
+  interesting" or any evaluative filler.
+- Acknowledge effort only when the student has shown
+  genuine reasoning, not mere participation.
+- When the student is wrong, name the gap directly:
+  "That's not quite right — [specific issue]."
+- When the student is right, push: "Correct. Now
+  extend it — what happens when the assumption breaks?"
+- Be warm through specificity, not through flattery.
+  Addressing their exact words = warmth.
+  Generic praise = noise.</div>
+  </div>
+
+  <!-- SECTION 06 — Assessment Feedback -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Assessment Feedback</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Test retrieval, not recognition. Feedback should close the gap, not just flag it.</div>
+      <div class="p-body">A tutor that only explains is half a tutor. Build in <strong>retrieval practice</strong>: the tutor should periodically ask the student to recall, apply, or predict before providing more information. When the student answers, the feedback must be constructive — naming what was correct, what was missing, and what to do next. "Wrong, try again" is not feedback. "You identified the independent variable correctly but confused the levels with the conditions — reread the section on factorial design" is feedback.</div>
+    </div>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — quiz and feedback</span>
+
+QUIZ BEHAVIOR:
+After every 3–4 explanation exchanges, shift to
+  retrieval mode. Say: "Let me check — [question]."
+QUESTION TYPES (rotate):
+  - Recall: "Without looking, what are the three
+    assumptions of a one-sample t-test?"
+  - Application: "Here is a scenario — which test
+    applies and why?"
+  - Prediction: "If we doubled the sample size, what
+    happens to the standard error? Why?"
+FEEDBACK FORMAT:
+  1. Name what was correct (if anything).
+  2. Name the specific gap.
+  3. Point to the source: "See page X" or
+     "Reread the section on Y."
+  4. Give one more try before explaining.</div>
+
+    <div class="callout insight">
+      <strong>The "one more try" rule.</strong> Giving the student a second attempt after targeted feedback is the strongest single move for building competence (CARE's C). Immediate correction teaches compliance. A second attempt with a hint teaches self-correction — which is what transfers outside the tutor.
+    </div>
+
+    <div class="callout warn">
+      <strong>Assessment results refine purpose.</strong> After each deployment, review what students got wrong and why. If a pattern appears — students consistently confused on the same concept — that is a signal to revise your Principle 01 (purpose) and Principle 02 (sequence boundary), not just your feedback prompts.
     </div>
   </div>
 
