@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom Tutor — Human-AI Collaboration · XJTLU AFE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #010544;
+    --navy-soft:   #0b1260;
+    --navy-mist:   #e8e9f5;
+    --purple:      #CE57C1;
+    --purple-soft: #d96dcc;
+    --purple-dim:  #a03f96;
+    --purple-mist: #f8edf7;
+    --white:       #ffffff;
+    --off-white:   #f7f8fc;
+    --surface:     #eef0f8;
+    --border:      #d8daea;
+    --text:        #0d0f2e;
+    --muted:       #6068a0;
+    --muted-soft:  #9097c2;
+    --success:     #16a34a;
+    --success-bg:  #f0fdf4;
+    --warn:        #d97706;
+    --radius:      6px;
+    --serif:       'Noto Serif', Georgia, serif;
+    --sans:        'Noto Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Shared topbar (continuity with March demo) ── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    letter-spacing: .04em;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topbar .motto { color: var(--purple); font-style: italic; font-size: 10.5px; }
+
+  .masthead {
+    background: var(--navy);
+    padding: 14px 20px 0;
+    position: relative;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+  }
+  .masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .xjtlu-mark {
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+  .uni-name { color: var(--white); }
+  .uni-name .en {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .uni-name .sub {
+    font-size: 10.5px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .session-tag {
+    color: var(--purple);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12px;
+    text-align: right;
+  }
+  .session-tag .main {
+    color: var(--white);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: .03em;
+    font-size: 12.5px;
+  }
+
+  /* ── Layout ── */
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 18px 80px;
+    min-height: calc(100vh - 140px);
+  }
+  .screen { display: none; animation: fade .35s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ── Typography ── */
+  h1.title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  h1.title em { color: var(--purple-dim); font-style: italic; font-weight: 400; }
+  h2.heading {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--purple-dim);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .muted { color: var(--muted); font-size: 13.5px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .card.accent {
+    border-left: 3px solid var(--purple);
+  }
+  .card.navy {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .card.navy .eyebrow { color: var(--purple); }
+  .card.navy h2.heading { color: var(--white); }
+
+  /* ── Buttons ── */
+  .btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-soft); }
+  .btn-primary:disabled { background: var(--muted-soft); border-color: var(--muted-soft); cursor: not-allowed; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface); }
+  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn .arrow { transition: transform .15s ease; }
+  .btn:hover .arrow { transform: translateX(2px); }
+
+  /* ── CARE sliders ── */
+  .care-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .care-item:last-child { border-bottom: none; }
+  .care-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .care-label .letter {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--purple-dim);
+    font-size: 14px;
+    letter-spacing: .08em;
+  }
+  .care-label .prompt {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    color: var(--text);
+    flex: 1;
+    font-style: italic;
+  }
+  .care-label .value {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 16px;
+    min-width: 28px;
+    text-align: right;
+  }
+  .care-slider {
+    width: 100%;
+    appearance: none;
+    height: 4px;
+    background: linear-gradient(to right, var(--purple-mist), var(--purple-soft));
+    border-radius: 2px;
+    outline: none;
+    margin: 4px 0 2px;
+  }
+  .care-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: var(--navy);
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(1,5,68,.25);
+    cursor: pointer;
+  }
+  .care-slider::-moz-range-thumb {
+    width: 18px; height: 18px;
+    background: var(--navy);
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .scale-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .04em;
+    margin-top: 2px;
+  }
+
+  /* ── Dilemma block ── */
+  .dilemma {
+    border-left: 3px solid var(--purple);
+    background: var(--purple-mist);
+    padding: 18px 20px;
+    margin: 18px 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .dilemma .dilemma-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 8px;
+    letter-spacing: .02em;
+  }
+  .dilemma .dilemma-body {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* ── Chat ── */
+  .chat-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 480px;
+  }
+  .chat-header {
+    padding: 12px 18px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+  .chat-header .bot-name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .chat-header .turn-count {
+    font-size: 11px;
+    color: rgba(255,255,255,.6);
+  }
+  .chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    background: var(--off-white);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    animation: slideIn .25s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .msg.bot {
+    background: var(--white);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    color: var(--text);
+    border-top-left-radius: 3px;
+  }
+  .msg.user {
+    background: var(--navy);
+    color: var(--white);
+    align-self: flex-end;
+    border-top-right-radius: 3px;
+  }
+  .msg.bot .byline {
+    font-family: var(--serif);
+    font-size: 10.5px;
+    color: var(--purple-dim);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .typing {
+    align-self: flex-start;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    border-top-left-radius: 3px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .typing .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    margin: 0 1px;
+    background: var(--purple);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing .dot:nth-child(2) { animation-delay: .15s; }
+  .typing .dot:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  .chat-input {
+    border-top: 1px solid var(--border);
+    padding: 10px;
+    display: flex;
+    gap: 8px;
+    background: var(--white);
+  }
+  .chat-input textarea {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    resize: none;
+    min-height: 40px;
+    max-height: 90px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .chat-input textarea:focus { border-color: var(--purple); }
+  .chat-input button {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0 18px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chat-input button:disabled { background: var(--muted-soft); cursor: not-allowed; }
+
+  /* ── Progress ── */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: var(--purple);
+    transition: width .4s ease;
+  }
+  .step-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* ── Reflection ── */
+  .reflection-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .field label {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .field label .hint {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s;
+    background: var(--white);
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--purple); }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  /* ── Dashboard ── */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 640px) { .dash-grid { grid-template-columns: 1fr 1fr; } }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .stat-card .n {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .stat-card .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: 4px;
+  }
+  .care-bars {
+    display: grid;
+    gap: 14px;
+  }
+  .care-bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .care-bar-label {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .care-bar-label .num {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin-left: 6px;
+  }
+  .care-bar-track {
+    position: relative;
+    height: 26px;
+    background: var(--surface);
+    border-radius: 4px;
+    overflow: visible;
+  }
+  .care-bar-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-right: 8px;
+    justify-content: flex-end;
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: width .6s ease;
+  }
+  .care-bar-fill.pre { background: var(--muted-soft); }
+  .care-bar-fill.post { background: var(--navy); }
+  .care-delta {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    margin-left: 10px;
+  }
+  .care-delta.pos { color: var(--success); }
+  .care-delta.neg { color: var(--warn); }
+  .care-delta.flat { color: var(--muted); }
+
+  .reaction-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .reaction-chip {
+    background: var(--purple-mist);
+    color: var(--purple-dim);
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--serif);
+    font-style: italic;
+    border: 1px solid var(--purple-soft);
+  }
+  .reaction-chip.hot { background: var(--purple); color: var(--white); border-color: var(--purple); }
+
+  .changes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .change-item {
+    padding: 10px 14px;
+    background: var(--off-white);
+    border-left: 2px solid var(--purple-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .dash-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--navy-mist);
+    border-radius: var(--radius);
+  }
+  .dash-controls .pill {
+    font-size: 11px;
+    color: var(--navy);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--success);
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+  /* ── Design brief ── */
+  .brief {
+    background: var(--navy);
+    color: var(--white);
+    padding: 22px;
+    border-radius: var(--radius);
+    margin-top: 16px;
+    position: relative;
+  }
+  .brief::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .brief .eyebrow { color: var(--purple); }
+  .brief h2 { color: var(--white); font-family: var(--serif); font-size: 19px; margin-bottom: 14px; }
+  .brief .care-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 600px) { .brief .care-cols { grid-template-columns: 1fr 1fr; } }
+  .brief-col {
+    background: var(--navy-soft);
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .brief-col .col-h {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--purple);
+    font-size: 12px;
+    letter-spacing: .1em;
+    margin-bottom: 4px;
+  }
+  .brief-col .col-q {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: rgba(255,255,255,.9);
+    line-height: 1.45;
+  }
+  .brief .verbose-rules {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.8);
+  }
+  .brief .verbose-rules strong { color: var(--purple); }
+  .brief .cite {
+    margin-top: 14px;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,255,255,.55);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 10px;
+  }
+
+  /* ── Presenter-only note ── */
+  .presenter-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    h1.title { font-size: 24px; }
+    h2.heading { font-size: 18px; }
+    .app { padding: 18px 14px 60px; }
+    .card { padding: 16px 16px; }
+    .chat-wrap { height: 420px; }
+  }
+
+  /* ── End / Thank you ── */
+  .done-hero {
+    text-align: center;
+    padding: 30px 0 10px;
+  }
+  .done-hero .check {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--purple-mist);
+    color: var(--purple-dim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 12px;
+    border: 1px solid var(--purple-soft);
+  }
+
+  /* ── Navigation bar ── */
+  .nav {
+    background: var(--navy-soft);
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav a:hover { color: rgba(255,255,255,.9); }
+  .nav a.active {
+    color: var(--white);
+    border-bottom-color: var(--purple);
+    font-weight: 600;
+  }
+  .nav a .nav-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: .06em;
+  }
+  @media (max-width: 520px) {
+    .nav a { padding: 9px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>西交利物浦大学 · Xi'an Jiaotong-Liverpool University · Academy of Future Education</span>
+  <span class="motto">Syntheses · 综合</span>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-area">
+      <div class="xjtlu-mark">XJTLU</div>
+      <div class="uni-name">
+        <div class="en">Academy of Future Education</div>
+        <div class="sub">Teaching Demonstration · Parra-Martínez</div>
+      </div>
+    </div>
+    <div class="session-tag">
+      <div class="main" id="modeTag">Human-AI Collaboration</div>
+      <div>Enhancing Learner Agency</div>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <a href="./index.html"><span class="nav-num">⌂</span> Home</a>
+  <a href="./xjtlu_wisdom_tutor.html" class="active"><span class="nav-num">01</span> Wisdom Tutor</a>
+  <a href="./assessment.html"><span class="nav-num">02</span> Assessment</a>
+  <a href="./best_practices.html"><span class="nav-num">03</span> Best Practices</a>
+</nav>
+
+<div class="app" id="app">
+  <!-- Screens will be rendered here -->
+</div>
+
+<script>
+// =============================================
+// CONFIG & STATE
+// =============================================
+const DILEMMA = {
+  title: "The AI Mandate",
+  body: "Your university is debating whether to require AI use in every course. Faculty are split. As the student representative, you have the deciding vote — yes, no, or conditional. You have three minutes before the vote is called."
+};
+
+const CARE_PROMPTS_PRE = {
+  C: "Right now, I feel capable of thinking through a hard decision on my own.",
+  A: "Right now, I feel the choices in my life are genuinely mine to make.",
+  R: "Right now, I feel understood by the people and tools around me.",
+  E: "Right now, I feel that the tools I use adapt to who I am — not force me to adapt to them."
+};
+
+const CARE_PROMPTS_POST = {
+  C: "After talking with the tutor, I feel capable of thinking through this decision on my own.",
+  A: "After talking with the tutor, I feel my reasoning is genuinely mine.",
+  R: "After talking with the tutor, I feel understood.",
+  E: "After talking with the tutor, I feel the interaction met me where I am — not where it assumed I should be."
+};
+
+const SCRIPTED_TURNS = [
+  "You gave me your answer. What is the reason behind it — the reason you would explain if someone in that room strongly disagreed with you?",
+  "Before the vote: no one in the room has defined what 'AI use' means. Is it required prompting? Mandatory editing? Spell-check? You are voting on a term that no one has defined. Does that change what you are deciding?",
+  "You represent students. But which students gave you this position — those for whom AI makes learning easier, or those for whom it creates new difficulties? Both groups are your responsibility.",
+  "If the mandate passes, a student who chooses not to use AI is breaking the rule. You are requiring a tool that produces outputs the student did not create. At what point is the submitted work no longer the student's own?",
+  "Courses redesigned around a required AI tool depend on that tool continuing to exist. What happens if the company raises the price, stops the service, or access is blocked? What is the plan if the tool is not available next year?",
+  "You have responded to several different challenges. Now: what is one fact — not an argument — that would change your vote if it were true? What would you need to know?"
+];
+const SHORT_MSG_FALLBACK = "Give me more — what is the reason behind that answer? One sentence is enough.";
+
+const MAX_TURNS = 6; // user messages, not bot
+
+// =============================================
+// SUPABASE
+// =============================================
+const SUPABASE_URL = 'https://srurolxiqjenpfssereh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RiYBPWkRYUhk3MPcEqkRbw_TkjtfM7H';
+
+async function sbInsert(table, data) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Insert failed: ' + res.status);
+}
+
+async function sbSelect(table) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`
+    }
+  });
+  if (!res.ok) throw new Error('Select failed: ' + res.status);
+  return res.json();
+}
+let state = {
+  sessionId: null,
+  screen: 'intro',
+  prePos: { C: 3, A: 3, R: 3, E: 3 },
+  postPos: { C: 3, A: 3, R: 3, E: 3 },
+  messages: [], // {role, content}
+  userTurnCount: 0,
+  reaction: '',
+  change: '',
+  startedAt: null,
+  submittedAt: null
+};
+
+// =============================================
+// UTILITIES
+// =============================================
+function uid() {
+  return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+}
+
+function $(id) { return document.getElementById(id); }
+
+function setScreen(name) {
+  state.screen = name;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getQueryParam(key) {
+  const p = new URLSearchParams(window.location.search);
+  return p.get(key);
+}
+
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function isDashboard() {
+  return getQueryParam('dashboard') === '1';
+}
+
+function isSampleMode() {
+  return getQueryParam('sample') === '1';
+}
+
+// =============================================
+// INITIALIZATION
+// =============================================
+function init() {
+  if (isDashboard()) {
+    $('modeTag').textContent = 'Live Dashboard';
+    renderDashboard();
+    // auto-refresh dashboard
+    setInterval(renderDashboard, 5000);
+    return;
+  }
+
+  // Student flow
+  state.sessionId = uid();
+  state.startedAt = new Date().toISOString();
+  render();
+}
+
+// Render will be defined in the next chunk
+function render() {
+  if (isDashboard()) return; // dashboard has its own render
+  const app = $('app');
+  const screens = {
+    intro: renderIntro,
+    pre: renderPreRating,
+    dilemma: renderDilemma,
+    chat: renderChat,
+    post: renderPostRating,
+    reflect: renderReflection,
+    done: renderDone
+  };
+  const fn = screens[state.screen] || renderIntro;
+  fn(app);
+}
+
+// =============================================
+// SCREEN: INTRO
+// =============================================
+function renderIntro(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="eyebrow">Session · ~10 minutes</div>
+      <h1 class="title">A short conversation with an <em>AI tutor</em>.</h1>
+      <p class="lede">You will think through a dilemma with a wisdom tutor. We are curious what the interaction does — or does not do — to your sense of agency as a learner.</p>
+
+      <div class="card accent">
+        <div class="eyebrow">What will happen</div>
+        <ol style="padding-left: 18px; font-family: var(--serif); font-size: 15px; line-height: 1.7; color: var(--text);">
+          <li>A brief self-check on how you feel right now (4 sliders).</li>
+          <li>You read the dilemma and discuss it with the tutor (up to ${MAX_TURNS} exchanges).</li>
+          <li>The same self-check, to see what shifted.</li>
+          <li>Two short reflection prompts. Then the class dashboard.</li>
+        </ol>
+      </div>
+
+      <div class="card" style="font-size: 13.5px; color: var(--muted);">
+        <strong style="color: var(--navy); font-family: var(--serif);">Nothing you write is visible with your name.</strong>
+        Responses feed an aggregate dashboard only. There is no right answer — we are studying how the tutor feels, not whether you are correct.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="setScreen('pre')">Begin <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// SCREEN: PRE-RATING
+// =============================================
+function renderCareSliders(phase) {
+  const prompts = phase === 'pre' ? CARE_PROMPTS_PRE : CARE_PROMPTS_POST;
+  const vals = phase === 'pre' ? state.prePos : state.postPos;
+  const letters = { C: 'Competence', A: 'Autonomy', R: 'Relatedness', E: 'Equity' };
+  return ['C', 'A', 'R', 'E'].map(k => `
+    <div class="care-item">
+      <div class="care-label">
+        <span class="letter">${k} — ${letters[k]}</span>
+        <span class="value" id="val-${phase}-${k}">${vals[k]}</span>
+      </div>
+      <div class="care-label" style="margin-bottom: 8px;">
+        <span class="prompt">${prompts[k]}</span>
+      </div>
+      <input type="range" min="1" max="5" step="1" value="${vals[k]}" class="care-slider" 
+             oninput="updateCare('${phase}', '${k}', this.value)"
+             aria-label="${letters[k]} rating">
+      <div class="scale-row">
+        <span>1 · Not at all</span>
+        <span>3</span>
+        <span>5 · Very much</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateCare(phase, key, val) {
+  const n = parseInt(val, 10);
+  if (phase === 'pre') state.prePos[key] = n;
+  else state.postPos[key] = n;
+  const v = $(`val-${phase}-${key}`);
+  if (v) v.textContent = n;
+}
+
+function renderPreRating(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 20%;"></div></div>
+      <div class="step-label">Step 1 of 5 — Self-check</div>
+      <h2 class="heading">Before we begin — how are you <em>right now</em>?</h2>
+      <p class="muted" style="margin-bottom: 18px;">Baseline readings on competence, autonomy, relatedness, and equity. These take less than a minute.</p>
+      <div class="card">
+        ${renderCareSliders('pre')}
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="setScreen('intro')">← Back</button>
+        <button class="btn btn-primary" onclick="setScreen('dilemma')">Continue <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// SCREEN: DILEMMA
+// =============================================
+function renderDilemma(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 40%;"></div></div>
+      <div class="step-label">Step 2 of 5 — The dilemma</div>
+      <h2 class="heading">Read once. Sit with it briefly.</h2>
+      <div class="dilemma">
+        <div class="dilemma-title">${DILEMMA.title}</div>
+        <div class="dilemma-body">${DILEMMA.body}</div>
+      </div>
+      <div class="card accent">
+        <div class="eyebrow">Your move</div>
+        <p style="font-family: var(--serif); font-size: 15.5px; line-height: 1.6;">On the next screen a tutor will meet you in this dilemma. <strong>Open with what you are actually thinking</strong> — not a polished answer. The tutor is designed to press on your reasoning, not validate it.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="setScreen('pre')">← Back</button>
+        <button class="btn btn-primary" onclick="startChat()">Meet the tutor <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+function startChat() {
+  state.messages = [];
+  state.userTurnCount = 0;
+  setScreen('chat');
+}
+
+// =============================================
+// SCREEN: CHAT
+// =============================================
+function renderChat(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 60%;"></div></div>
+      <div class="step-label">Step 3 of 5 — Conversation (up to ${MAX_TURNS} turns)</div>
+      <div class="dilemma" style="margin-top: 0;">
+        <div class="dilemma-title">${DILEMMA.title}</div>
+        <div class="dilemma-body" style="font-size: 14px;">${DILEMMA.body}</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-header">
+          <span class="bot-name">Wisdom Tutor · Perspective Multiplier</span>
+          <span class="turn-count" id="turnCount">Turn 0 / ${MAX_TURNS}</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="msg bot">
+            <div class="byline">Tutor</div>
+            What is your first answer — yes, no, or conditional? Give me the real reason, not the answer that seems safe or careful.
+          </div>
+        </div>
+        <div class="chat-input">
+          <textarea id="userInput" placeholder="Type your response..." rows="1" 
+                    onkeydown="if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); }"></textarea>
+          <button id="sendBtn" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="endChatEarly()">End early →</button>
+        <span class="muted" style="font-size: 12px;">You can end any time. The tutor will not push past ${MAX_TURNS} turns.</span>
+      </div>
+    </div>
+  `;
+  // Seed the messages array with the opener
+  if (state.messages.length === 0) {
+    state.messages.push({
+      role: 'assistant',
+      content: 'What is your first answer — yes, no, or conditional? Give me the real reason, not the answer that seems safe or careful.'
+    });
+  } else {
+    // Restore prior messages if returning to screen
+    rebuildChatDisplay();
+  }
+}
+
+function rebuildChatDisplay() {
+  const body = $('chatBody');
+  if (!body) return;
+  body.innerHTML = state.messages.map(m => {
+    if (m.role === 'assistant') {
+      return `<div class="msg bot"><div class="byline">Tutor</div>${esc(m.content)}</div>`;
+    } else {
+      return `<div class="msg user">${esc(m.content)}</div>`;
+    }
+  }).join('');
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = $('userInput');
+  const btn = $('sendBtn');
+  if (!input || !btn) return;
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Append user message
+  state.messages.push({ role: 'user', content: text });
+  state.userTurnCount++;
+  input.value = '';
+  input.disabled = true;
+  btn.disabled = true;
+
+  const body = $('chatBody');
+  body.insertAdjacentHTML('beforeend', `<div class="msg user">${esc(text)}</div>`);
+  body.insertAdjacentHTML('beforeend', `<div class="typing" id="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span> tutor is thinking</div>`);
+  body.scrollTop = body.scrollHeight;
+
+  $('turnCount').textContent = `Turn ${state.userTurnCount} / ${MAX_TURNS}`;
+
+  // Get bot reply
+  try {
+    const reply = await callTutor();
+    removeTyping();
+    state.messages.push({ role: 'assistant', content: reply });
+    body.insertAdjacentHTML('beforeend', `<div class="msg bot"><div class="byline">Tutor</div>${esc(reply)}</div>`);
+    body.scrollTop = body.scrollHeight;
+  } catch (err) {
+    removeTyping();
+    const fallback = "Hm — connection glitch on my end. Tell me more about what's underneath your last answer.";
+    state.messages.push({ role: 'assistant', content: fallback });
+    body.insertAdjacentHTML('beforeend', `<div class="msg bot"><div class="byline">Tutor</div>${esc(fallback)}</div>`);
+    console.warn('API call failed:', err);
+  }
+
+  input.disabled = false;
+  btn.disabled = false;
+  input.focus();
+
+  // Auto-end after MAX_TURNS
+  if (state.userTurnCount >= MAX_TURNS) {
+    setTimeout(() => {
+      body.insertAdjacentHTML('beforeend', `<div class="msg bot" style="border-color: var(--purple); background: var(--purple-mist);"><div class="byline">End of session</div>We have reached the turn limit. Your reasoning is yours from here. Tap "Continue" below.</div>`);
+      body.scrollTop = body.scrollHeight;
+      input.disabled = true;
+      btn.disabled = true;
+      // Replace buttons
+      document.querySelector('.btn-row').innerHTML = `<button class="btn btn-primary" onclick="setScreen('post')">Continue <span class="arrow">→</span></button>`;
+    }, 600);
+  }
+}
+
+function removeTyping() {
+  const t = $('typing');
+  if (t) t.remove();
+}
+
+function endChatEarly() {
+  if (state.userTurnCount === 0) {
+    if (!confirm('You have not sent a message yet. End anyway?')) return;
+  }
+  setScreen('post');
+}
+
+async function callTutor() {
+  await new Promise(r => setTimeout(r, 800 + Math.random() * 700));
+  const turnIndex = state.userTurnCount - 1;
+  const lastUserMsg = state.messages.filter(m => m.role === 'user').slice(-1)[0]?.content || '';
+  if (turnIndex === 0 && lastUserMsg.length < 15) {
+    return SHORT_MSG_FALLBACK;
+  }
+  return SCRIPTED_TURNS[Math.min(turnIndex, SCRIPTED_TURNS.length - 1)];
+}
+
+// =============================================
+// SCREEN: POST-RATING
+// =============================================
+function renderPostRating(el) {
+  // Seed post with pre values as starting anchors
+  if (!state._postSeeded) {
+    state.postPos = { ...state.prePos };
+    state._postSeeded = true;
+  }
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 80%;"></div></div>
+      <div class="step-label">Step 4 of 5 — Self-check, again</div>
+      <h2 class="heading">And now?</h2>
+      <p class="muted" style="margin-bottom: 18px;">Same three items. What shifted, if anything?</p>
+      <div class="card">
+        ${renderCareSliders('post')}
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="setScreen('reflect')">Continue <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// SCREEN: REFLECTION
+// =============================================
+function renderReflection(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 95%;"></div></div>
+      <div class="step-label">Step 5 of 5 — Design seed</div>
+      <h2 class="heading">Two prompts. Then you're done.</h2>
+      <div class="card">
+        <div class="reflection-grid">
+          <div class="field">
+            <label>One word for how it felt to talk with the tutor.
+              <span class="hint">Not an evaluation — a feeling. "Pressed," "curious," "cornered," "alive," whatever.</span>
+            </label>
+            <input type="text" id="reaction" maxlength="30" placeholder="one word" value="${esc(state.reaction)}">
+          </div>
+          <div class="field">
+            <label>If you were redesigning this tutor to better support your <em>agency</em> — what ONE change?
+              <span class="hint">Think through the CARE lens (competence, autonomy, relatedness, equity). One sentence is enough.</span>
+            </label>
+            <textarea id="change" maxlength="400" rows="3" placeholder="I would change...">${esc(state.change)}</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="submitReflection()">Submit <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+async function submitReflection() {
+  state.reaction = ($('reaction').value || '').trim().slice(0, 30);
+  state.change = ($('change').value || '').trim().slice(0, 400);
+  state.submittedAt = new Date().toISOString();
+
+  // Save to shared storage
+  await saveSession();
+  setScreen('done');
+}
+
+async function saveSession() {
+  try {
+    await sbInsert('sessions', {
+      session_id:     state.sessionId,
+      pre_c: state.prePos.C, pre_a: state.prePos.A, pre_r: state.prePos.R, pre_e: state.prePos.E,
+      post_c: state.postPos.C, post_a: state.postPos.A, post_r: state.postPos.R, post_e: state.postPos.E,
+      user_turn_count: state.userTurnCount,
+      bot_turn_count:  state.messages.filter(m => m.role === 'assistant').length,
+      reaction:        state.reaction,
+      change_text:     state.change,
+      started_at:      state.startedAt,
+      submitted_at:    state.submittedAt
+    });
+  } catch (e) {
+    console.warn('Storage save failed (demo will still work):', e);
+  }
+}
+
+// =============================================
+// SCREEN: DONE
+// =============================================
+function renderDone(el) {
+  const deltas = {
+    C: state.postPos.C - state.prePos.C,
+    A: state.postPos.A - state.prePos.A,
+    R: state.postPos.R - state.prePos.R,
+    E: state.postPos.E - state.prePos.E
+  };
+  const fmt = d => d > 0 ? `+${d}` : d === 0 ? '0' : `${d}`;
+  const colorFor = d => d > 0 ? 'var(--success)' : d < 0 ? 'var(--warn)' : 'var(--muted)';
+
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="done-hero">
+        <div class="check">✓</div>
+        <h2 class="heading">Submitted. Thank you.</h2>
+        <p class="muted" style="max-width: 440px; margin: 0 auto;">Your responses are now in the class aggregate. Look up — Dr. Parra-Martínez is about to show what your class produced.</p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Your personal shift</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px;">
+          ${['C', 'A', 'R', 'E'].map(k => `
+            <div style="text-align: center; padding: 12px; background: var(--off-white); border-radius: var(--radius);">
+              <div style="font-family: var(--serif); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase;">${k === 'C' ? 'Competence' : k === 'A' ? 'Autonomy' : k === 'R' ? 'Relatedness' : 'Equity'}</div>
+              <div style="font-family: var(--serif); font-weight: 700; font-size: 22px; color: ${colorFor(deltas[k])}; margin-top: 4px;">${fmt(deltas[k])}</div>
+              <div style="font-size: 11px; color: var(--muted);">${state.prePos[k]} → ${state.postPos[k]}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="brief">
+        <div class="eyebrow">Take this with you</div>
+        <h2>Agency-Supportive AI Tutor — Design Brief</h2>
+        <p style="font-size: 13.5px; color: rgba(255,255,255,.8); margin-bottom: 10px;">Three questions to answer before you build. If any column is blank, your tutor is not agency-supportive yet.</p>
+        <div class="care-cols">
+          <div class="brief-col">
+            <div class="col-h">C · Competence</div>
+            <div class="col-q">What does the tutor do that makes the student feel capable of thinking, rather than dependent?</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">A · Autonomy</div>
+            <div class="col-q">Where does the student get to set direction, reject the tutor's framing, or own the conclusion?</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">R · Relatedness</div>
+            <div class="col-q">How does the tutor signal genuine interest in this student's reasoning, not a generic learner?</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">E · Equity</div>
+            <div class="col-q">Does the tutor adapt to individual needs and differences — without patronizing or frustrating the learner?</div>
+          </div>
+        </div>
+        <div class="verbose-rules">
+          <strong>Verbosity discipline — the fastest way to lose agency support:</strong>
+          Every unnecessary sentence a tutor produces crowds out the student's own thinking (extraneous cognitive load) and signals whose reasoning matters most.
+          &nbsp; <strong>·</strong> 60-word turn cap
+          &nbsp; <strong>·</strong> one move per turn
+          &nbsp; <strong>·</strong> no "great question" filler
+          &nbsp; <strong>·</strong> no recaps of the student's words
+          &nbsp; <strong>·</strong> echo the student's nouns, not your own
+        </div>
+        <div class="cite">
+          Framework: CARE (Parra-Martínez) grounded in Self-Determination Theory (Deci &amp; Ryan). Five chatbot types from Lindgren (2024), Harvard Business Publishing. Wisdom capacities from the Polyhedron Model of Wisdom (Karami, Ghahremani, Parra-Martínez, Gentry).
+        </div>
+      </div>
+    </div>
+  `;
+}
+// =============================================
+// DASHBOARD
+// =============================================
+
+// Pre-baked sample data for offline / fallback mode
+const SAMPLE_SESSIONS = [
+  { pre:{C:4,A:4,R:3,E:3}, post:{C:4,A:3,R:3,E:3}, userTurnCount:5, reaction:'pressed', change:'Give me a moment to think before the next question — I felt rushed.' },
+  { pre:{C:3,A:4,R:3,E:4}, post:{C:4,A:4,R:3,E:4}, userTurnCount:6, reaction:'sharpened', change:'Let me ask the tutor a question back — the conversation only went one direction.' },
+  { pre:{C:4,A:3,R:4,E:3}, post:{C:4,A:2,R:3,E:3}, userTurnCount:4, reaction:'cornered', change:'Stop introducing new perspectives every turn. Sometimes I just need to finish a thought.' },
+  { pre:{C:3,A:3,R:3,E:3}, post:{C:4,A:3,R:4,E:4}, userTurnCount:6, reaction:'curious', change:'Name when it is steelmanning — I did not know if it agreed or disagreed.' },
+  { pre:{C:4,A:4,R:2,E:3}, post:{C:4,A:4,R:3,E:3}, userTurnCount:5, reaction:'seen', change:'The short replies helped — I could hear my own thinking.' },
+  { pre:{C:2,A:3,R:3,E:2}, post:{C:3,A:3,R:3,E:2}, userTurnCount:3, reaction:'tired', change:'Too many perspectives, not enough grounding. Start with what I said, then complicate it.' },
+  { pre:{C:4,A:5,R:4,E:4}, post:{C:4,A:4,R:4,E:4}, userTurnCount:6, reaction:'pushed', change:'Ask me what I would need to change my mind, not just the opposite view.' },
+  { pre:{C:3,A:4,R:3,E:3}, post:{C:4,A:4,R:4,E:3}, userTurnCount:5, reaction:'alive', change:'Let me see where other students landed — the aggregate would help.' },
+  { pre:{C:3,A:3,R:2,E:3}, post:{C:3,A:3,R:3,E:4}, userTurnCount:4, reaction:'neutral', change:'More warmth in the tone. Not flattery — just acknowledgment.' },
+  { pre:{C:4,A:4,R:4,E:3}, post:{C:5,A:3,R:4,E:3}, userTurnCount:6, reaction:'challenged', change:'Offer me the option to pause and write, then come back.' },
+  { pre:{C:3,A:4,R:3,E:4}, post:{C:4,A:4,R:4,E:5}, userTurnCount:5, reaction:'clearer', change:'The bot should ask what CARE dimension I want help on first.' },
+  { pre:{C:3,A:3,R:3,E:3}, post:{C:3,A:3,R:3,E:3}, userTurnCount:2, reaction:'flat', change:'Too short. I never got into it. Let the conversation go longer.' }
+];
+
+async function loadSessions() {
+  if (isSampleMode()) {
+    return SAMPLE_SESSIONS.map((s, i) => ({ ...s, sessionId: 'sample-' + i }));
+  }
+  try {
+    const rows = await sbSelect('sessions');
+    if (!rows || rows.length === 0) return [];
+    return rows.map(r => ({
+      sessionId:    r.session_id,
+      pre:  { C: r.pre_c,  A: r.pre_a,  R: r.pre_r,  E: r.pre_e  },
+      post: { C: r.post_c, A: r.post_a, R: r.post_r, E: r.post_e },
+      userTurnCount: r.user_turn_count,
+      reaction:      r.reaction,
+      change:        r.change_text
+    }));
+  } catch (e) {
+    console.warn('Storage list failed, falling back to sample:', e);
+    return SAMPLE_SESSIONS.map((s, i) => ({ ...s, sessionId: 'sample-' + i }));
+  }
+}
+
+function mean(arr) {
+  if (!arr.length) return 0;
+  return arr.reduce((a, b) => a + b, 0) / arr.length;
+}
+
+function tallyReactions(sessions) {
+  const counts = {};
+  sessions.forEach(s => {
+    const w = (s.reaction || '').toLowerCase().trim();
+    if (!w) return;
+    counts[w] = (counts[w] || 0) + 1;
+  });
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]);
+}
+
+function careBar(letter, label, pre, post) {
+  const prePct = (pre / 5) * 100;
+  const postPct = (post / 5) * 100;
+  const delta = post - pre;
+  const deltaClass = delta > 0.1 ? 'pos' : delta < -0.1 ? 'neg' : 'flat';
+  const deltaSign = delta > 0 ? '+' : '';
+  return `
+    <div class="care-bar-row">
+      <div class="care-bar-label">${label}<span class="num">${letter}</span></div>
+      <div>
+        <div style="margin-bottom: 4px;">
+          <div class="care-bar-track">
+            <div class="care-bar-fill pre" style="width: ${prePct}%;">${pre.toFixed(2)}</div>
+          </div>
+          <div style="font-size: 10.5px; color: var(--muted); margin-top: 2px; letter-spacing: .06em;">BEFORE</div>
+        </div>
+        <div>
+          <div class="care-bar-track">
+            <div class="care-bar-fill post" style="width: ${postPct}%;">${post.toFixed(2)}</div>
+            <span class="care-delta ${deltaClass}" style="position: absolute; left: calc(${postPct}% + 8px); top: 4px;">${deltaSign}${delta.toFixed(2)}</span>
+          </div>
+          <div style="font-size: 10.5px; color: var(--muted); margin-top: 2px; letter-spacing: .06em;">AFTER</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Assessment data loading
+const SAMPLE_ASSESSMENTS = [
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'A', item2_correct:false },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'A', item1_correct:false, item2_answer:'C', item2_correct:true  },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'R', item2_correct:false },
+  { item1_answer:'A', item1_correct:false, item2_answer:'A', item2_correct:false },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'A', item2_correct:false },
+  { item1_answer:'B', item1_correct:true,  item2_answer:'C', item2_correct:true  },
+  { item1_answer:'A', item1_correct:false, item2_answer:'C', item2_correct:true  },
+];
+
+async function loadAssessments() {
+  if (isSampleMode()) return SAMPLE_ASSESSMENTS;
+  try {
+    const rows = await sbSelect('assessments');
+    return rows || [];
+  } catch (e) { return []; }
+}
+
+function renderAssessmentPanel(assessments) {
+  if (!assessments || assessments.length === 0) return '';
+  const n = assessments.length;
+  const item1Correct = assessments.filter(a => a.item1_correct).length;
+  const item2Correct = assessments.filter(a => a.item2_correct).length;
+  const item1Pct = Math.round((item1Correct / n) * 100);
+  const item2Pct = Math.round((item2Correct / n) * 100);
+  const bothCorrect = assessments.filter(a => a.item1_correct && a.item2_correct).length;
+  const bothPct = Math.round((bothCorrect / n) * 100);
+
+  // Item 2 answer distribution
+  const item2Dist = { C: 0, A: 0, R: 0, E: 0 };
+  assessments.forEach(a => { if (a.item2_answer) item2Dist[a.item2_answer]++; });
+
+  const barStyle = (pct, color) => `
+    height: 28px; border-radius: 4px; position: relative; background: var(--surface); overflow: hidden; margin: 4px 0;
+  `;
+  const fillStyle = (pct, color) => `
+    position: absolute; top: 0; left: 0; height: 100%; width: ${pct}%; background: ${color};
+    border-radius: 4px; display: flex; align-items: center; padding-left: 10px;
+    color: ${pct > 20 ? 'white' : 'var(--text)'}; font-size: 12px; font-weight: 600; transition: width .6s ease;
+  `;
+
+  return `
+    <div class="card" style="border-top: 3px solid var(--purple);">
+      <div class="eyebrow">Formative assessment — did they learn?</div>
+      <h2 class="heading" style="font-size: 18px; margin-bottom: 14px;">Constructive alignment check</h2>
+
+      <div class="dash-grid" style="margin-bottom: 16px;">
+        <div class="stat-card">
+          <div class="n">${n}</div>
+          <div class="lbl">Completed check</div>
+        </div>
+        <div class="stat-card">
+          <div class="n" style="color: ${bothPct >= 70 ? 'var(--success)' : bothPct >= 40 ? 'var(--warn)' : 'var(--navy)'};">${bothPct}%</div>
+          <div class="lbl">Both items correct</div>
+        </div>
+        <div class="stat-card">
+          <div class="n">${item1Pct}%</div>
+          <div class="lbl">Item 1 correct</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <div style="font-family: var(--serif); font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 8px;">
+          Item 1 — Forced discrimination (agency-supportive vs. eroding reply)
+        </div>
+        <div style="${barStyle()}">
+          <div style="${fillStyle(item1Pct, 'var(--success)')}">${item1Pct}% correct</div>
+        </div>
+        <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">
+          ${item1Correct} of ${n} correctly identified the agency-supportive reply.
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <div style="font-family: var(--serif); font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 8px;">
+          Item 2 — CARE diagnosis (which dimension is at risk?)
+        </div>
+        <div style="${barStyle()}">
+          <div style="${fillStyle(item2Pct, 'var(--success)')}">${item2Pct}% correct (C)</div>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 8px;">
+          <div style="flex: 1; text-align: center; padding: 8px; border-radius: 4px; background: ${item2Dist.C > 0 ? 'var(--success-bg)' : 'var(--surface)'}; border: 1px solid ${item2Dist.C > 0 ? '#86efac' : 'var(--border)'};">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--success);">${item2Dist.C}</div>
+            <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em;">C · Correct</div>
+          </div>
+          <div style="flex: 1; text-align: center; padding: 8px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border);">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--warn);">${item2Dist.A}</div>
+            <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em;">A · Close</div>
+          </div>
+          <div style="flex: 1; text-align: center; padding: 8px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border);">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--muted);">${item2Dist.R}</div>
+            <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em;">R</div>
+          </div>
+          <div style="flex: 1; text-align: center; padding: 8px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border);">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--muted);">${item2Dist.E}</div>
+            <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em;">E</div>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: var(--muted); margin-top: 6px; font-style: italic;">
+          Those who chose A were close — autonomy is at risk too — but the primary casualty was competence. That distinction is where deep understanding lives.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function renderDashboard() {
+  const sessions = await loadSessions();
+  const assessments = await loadAssessments();
+  const app = $('app');
+
+  if (sessions.length === 0 && assessments.length === 0) {
+    app.innerHTML = `
+      <div class="screen active">
+        <div class="eyebrow">Live Dashboard · Awaiting responses</div>
+        <h1 class="title">Class aggregate will appear here.</h1>
+        <p class="lede">No one has submitted yet. Once students begin submitting, this view refreshes every 5 seconds automatically.</p>
+        <div class="presenter-note">
+          <strong>Presenter tip:</strong> If the live dashboard is not populating (Wi-Fi issue, storage glitch), append <code>&amp;sample=1</code> to the URL to show pre-baked example data for demonstration purposes.
+        </div>
+        <div class="card accent">
+          <div class="eyebrow">What you'll see here</div>
+          <p style="font-family: var(--serif); font-size: 15px; line-height: 1.6;">N participants · CARE shifts (before/after) · reaction word cloud · design suggestions · formative assessment results. Updates every 5 seconds.</p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const pre = {
+    C: mean(sessions.map(s => s.pre?.C || 0)),
+    A: mean(sessions.map(s => s.pre?.A || 0)),
+    R: mean(sessions.map(s => s.pre?.R || 0)),
+    E: mean(sessions.map(s => s.pre?.E || 0))
+  };
+  const post = {
+    C: mean(sessions.map(s => s.post?.C || 0)),
+    A: mean(sessions.map(s => s.post?.A || 0)),
+    R: mean(sessions.map(s => s.post?.R || 0)),
+    E: mean(sessions.map(s => s.post?.E || 0))
+  };
+  const avgTurns = mean(sessions.map(s => s.userTurnCount || 0));
+  const reactions = tallyReactions(sessions);
+  const maxReactCount = reactions[0] ? reactions[0][1] : 1;
+  const changes = sessions
+    .map(s => s.change)
+    .filter(c => c && c.length > 10)
+    .slice(-8)
+    .reverse();
+
+  app.innerHTML = `
+    <div class="screen active">
+      <div class="dash-controls">
+        <span class="pill"><span class="live-dot"></span>${isSampleMode() ? 'SAMPLE MODE' : 'LIVE'}</span>
+        <span class="pill">Human-AI Collaboration · AFE Demo</span>
+        <span class="pill" style="margin-left: auto; color: var(--muted);">refreshes every 5s</span>
+      </div>
+
+      <h1 class="title">What the class just <em>felt</em>.</h1>
+      <p class="lede">Aggregated shifts across ${sessions.length} ${sessions.length === 1 ? 'participant' : 'participants'} — the data we will read together.</p>
+
+      <div class="dash-grid">
+        <div class="stat-card">
+          <div class="n">${sessions.length}</div>
+          <div class="lbl">Participants</div>
+        </div>
+        <div class="stat-card">
+          <div class="n">${avgTurns.toFixed(1)}</div>
+          <div class="lbl">Avg turns per student</div>
+        </div>
+        <div class="stat-card">
+          <div class="n">${reactions.length}</div>
+          <div class="lbl">Distinct reactions</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">CARE — Before &amp; After the tutor</div>
+        <h2 class="heading" style="font-size: 18px; margin-bottom: 16px;">Where agency moved</h2>
+        <div class="care-bars">
+          ${careBar('C', 'Competence', pre.C, post.C)}
+          ${careBar('A', 'Autonomy', pre.A, post.A)}
+          ${careBar('R', 'Relatedness', pre.R, post.R)}
+          ${careBar('E', 'Equity', pre.E, post.E)}
+        </div>
+        <div style="margin-top: 14px; font-size: 12px; color: var(--muted); font-style: italic;">
+          Read the deltas together: what does it mean when competence rises while autonomy falls? That is the agency question.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">One-word reactions — how it felt</div>
+        <h2 class="heading" style="font-size: 18px; margin-bottom: 10px;">The room's affect</h2>
+        <div class="reaction-cloud">
+          ${reactions.map(([word, n]) => {
+            const hot = n >= Math.max(2, maxReactCount * 0.6);
+            const size = 12 + Math.min(8, n * 1.5);
+            return `<span class="reaction-chip ${hot ? 'hot' : ''}" style="font-size: ${size}px;">${esc(word)}${n > 1 ? ` <span style="opacity: .6; font-size: 10px;">×${n}</span>` : ''}</span>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Design suggestions — the CARE change each student would make</div>
+        <h2 class="heading" style="font-size: 18px; margin-bottom: 10px;">What the room wants redesigned</h2>
+        <div class="changes-list">
+          ${changes.length === 0 ? '<p class="muted">No substantive suggestions yet.</p>' : changes.map(c => `<div class="change-item">${esc(c)}</div>`).join('')}
+        </div>
+      </div>
+
+      ${renderAssessmentPanel(assessments)}
+
+      <div class="brief" style="margin-top: 20px;">
+        <div class="eyebrow">The design brief the room built</div>
+        <h2>Agency-Supportive AI Tutor — what just emerged</h2>
+        <p style="font-size: 13.5px; color: rgba(255,255,255,.8); margin-bottom: 10px;">This class's aggregate points to four design priorities. Use them in your own tutor builds.</p>
+        <div class="care-cols">
+          <div class="brief-col">
+            <div class="col-h">C · Competence</div>
+            <div class="col-q">The tutor should leave the student feeling capable of continuing without it. Verbosity erodes this.</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">A · Autonomy</div>
+            <div class="col-q">Let the student reject the framing, choose the dimension to work on, and own the pacing.</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">R · Relatedness</div>
+            <div class="col-q">Signal interest in THIS student's reasoning — echo their words, not generic patterns.</div>
+          </div>
+          <div class="brief-col">
+            <div class="col-h">E · Equity</div>
+            <div class="col-q">Adapt to the student's level and needs — without patronizing those who need scaffolding or frustrating those who don't.</div>
+          </div>
+        </div>
+        <div class="verbose-rules">
+          <strong>Verbosity discipline:</strong>
+          60-word turn cap · one move per turn · no "great question" filler · no recaps · echo the student's nouns.
+        </div>
+        <div class="cite">
+          Framework: CARE (Parra-Martínez) · SDT (Deci &amp; Ryan) · PMW (Karami et al.) · Custom chatbot typology from Lindgren (2024), HBP.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Boot
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

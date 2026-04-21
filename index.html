@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human-AI Collaboration · XJTLU AFE · Parra-Martínez</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #010544;
+    --navy-soft:   #0b1260;
+    --navy-mist:   #e8e9f5;
+    --purple:      #CE57C1;
+    --purple-soft: #d96dcc;
+    --purple-dim:  #a03f96;
+    --purple-mist: #f8edf7;
+    --white:       #ffffff;
+    --off-white:   #f7f8fc;
+    --surface:     #eef0f8;
+    --border:      #d8daea;
+    --text:        #0d0f2e;
+    --muted:       #6068a0;
+    --muted-soft:  #9097c2;
+    --radius:      6px;
+    --serif:       'Noto Serif', Georgia, serif;
+    --sans:        'Noto Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    letter-spacing: .04em;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topbar .motto { color: var(--purple); font-style: italic; font-size: 10.5px; }
+
+  .masthead {
+    background: var(--navy);
+    padding: 14px 20px 0;
+    position: relative;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+  }
+  .masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .xjtlu-mark {
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+  .uni-name { color: var(--white); }
+  .uni-name .en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .uni-name .sub { font-size: 10.5px; color: rgba(255,255,255,.55); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  .session-tag { color: var(--purple); font-family: var(--serif); font-style: italic; font-size: 12px; text-align: right; }
+  .session-tag .main { color: var(--white); font-style: normal; font-weight: 600; letter-spacing: .03em; font-size: 12.5px; }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 28px 0 32px;
+  }
+  .hero .eyebrow {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--purple-dim);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  .hero h1 em { color: var(--purple-dim); font-style: italic; font-weight: 400; }
+  .hero .lede {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* ── Activity Cards ── */
+  .activities {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .activity-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+    transition: box-shadow .2s ease, transform .15s ease;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+  }
+  .activity-card:hover {
+    box-shadow: 0 4px 16px rgba(1,5,68,.1);
+    transform: translateY(-1px);
+  }
+
+  .activity-card .badge-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--white);
+  }
+  .activity-card .badge-col.step1 { background: var(--navy); }
+  .activity-card .badge-col.step2 { background: var(--purple-dim); }
+  .activity-card .badge-col.step3 { background: var(--purple); }
+  .activity-card .badge-col.ref { background: var(--muted); }
+
+  .activity-card .content {
+    padding: 20px 22px;
+  }
+  .activity-card .content .tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .activity-card .content .tag.live { color: var(--purple-dim); }
+  .activity-card .content .tag.assess { color: var(--navy); }
+  .activity-card .content .tag.reference { color: var(--muted); }
+
+  .activity-card .content h2 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .activity-card .content p {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .activity-card .content a.link {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: .02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    transition: all .15s ease;
+  }
+  .activity-card .content a.link:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .activity-card .content a.link .arrow { transition: transform .15s ease; }
+  .activity-card .content a.link:hover .arrow { transform: translateX(2px); }
+
+  /* ── Presenter controls ── */
+  .presenter-section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+  }
+  .presenter-section .p-eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--warn, #d97706);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .presenter-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) { .presenter-links { grid-template-columns: 1fr; } }
+  .presenter-link {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: background .15s ease;
+  }
+  .presenter-link:hover { background: #fef3c7; }
+  .presenter-link .pl-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    color: #92400e;
+    margin-bottom: 3px;
+  }
+  .presenter-link .pl-desc {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: #a16207;
+    line-height: 1.4;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .footer strong { color: var(--text); }
+  .footer .cite { font-size: 11.5px; font-style: italic; margin-top: 8px; }
+
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 27px; }
+    .activity-card { grid-template-columns: 56px 1fr; }
+    .page { padding: 24px 16px 60px; }
+  }
+  /* ── Navigation bar ── */
+  .nav {
+    background: var(--navy-soft, #0b1260);
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav a:hover { color: rgba(255,255,255,.9); }
+  .nav a.active {
+    color: var(--white);
+    border-bottom-color: var(--purple);
+    font-weight: 600;
+  }
+  .nav a .nav-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: .06em;
+  }
+  @media (max-width: 520px) {
+    .nav a { padding: 9px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>西交利物浦大学 · Xi'an Jiaotong-Liverpool University · Academy of Future Education</span>
+  <span class="motto">Syntheses · 综合</span>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-area">
+      <div class="xjtlu-mark">XJTLU</div>
+      <div class="uni-name">
+        <div class="en">Academy of Future Education</div>
+        <div class="sub">Teaching Demonstration · Parra-Martínez</div>
+      </div>
+    </div>
+    <div class="session-tag">
+      <div class="main">Human-AI Collaboration</div>
+      <div>Enhancing Learner Agency</div>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <a href="./index.html" class="active"><span class="nav-num">⌂</span> Home</a>
+  <a href="./xjtlu_wisdom_tutor.html"><span class="nav-num">01</span> Wisdom Tutor</a>
+  <a href="./assessment.html"><span class="nav-num">02</span> Assessment</a>
+  <a href="./best_practices.html"><span class="nav-num">03</span> Best Practices</a>
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="eyebrow">Teaching Demo · April 2026</div>
+    <h1>Human-AI Collaboration:<br><em>Enhancing Learner Agency</em><br>through AI Tutors</h1>
+    <p class="lede">One question: does talking to an AI tutor make you more capable of thinking on your own — or less?</p>
+  </div>
+
+  <div class="activities">
+
+    <!-- STEP 1 -->
+    <div class="activity-card">
+      <div class="badge-col step1">01</div>
+      <div class="content">
+        <div class="tag live">Live interaction · ~8 min</div>
+        <h2>Wisdom Tutor — The AI Mandate</h2>
+        <p>Self-check your sense of competence, autonomy, relatedness, and equity. Then discuss a real dilemma with an AI tutor designed to press on your reasoning. Self-check again to see what shifted.</p>
+        <a class="link" href="./xjtlu_wisdom_tutor.html">
+          Begin the tutor session <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="activity-card">
+      <div class="badge-col step2">02</div>
+      <div class="content">
+        <div class="tag assess">Formative check · ~90 sec</div>
+        <h2>Can You Diagnose Learner Agency?</h2>
+        <p>Two items testing whether you can now identify what makes an AI tutor interaction agency-supportive vs. agency-eroding. Apply the CARE framework to new stimuli.</p>
+        <a class="link" href="./assessment.html">
+          Take the check <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- REFERENCE -->
+    <div class="activity-card">
+      <div class="badge-col step3">03</div>
+      <div class="content">
+        <div class="tag reference">Reference · After class</div>
+        <h2>Best Practices — Designing AI Tutors</h2>
+        <p>Seven principles for building AI tutors that scaffold thinking instead of replacing it. Includes system prompt fragments, the CARE design test, and the verbosity discipline rules.</p>
+        <a class="link" href="./best_practices.html">
+          Open reference guide <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRESENTER CONTROLS -->
+  <div class="presenter-section" id="presenterSection" style="display:none">
+    <div class="p-eyebrow">Presenter only — do not share with participants</div>
+    <div class="presenter-links">
+      <a class="presenter-link" href="./xjtlu_wisdom_tutor.html?dashboard=1">
+        <div class="pl-title">Live Dashboard</div>
+        <div class="pl-desc">Real-time aggregate: CARE shifts, reactions, design suggestions, assessment results. Auto-refreshes every 5s.</div>
+      </a>
+      <a class="presenter-link" href="./xjtlu_wisdom_tutor.html?dashboard=1&sample=1">
+        <div class="pl-title">Sample Dashboard</div>
+        <div class="pl-desc">Pre-baked data (12 responses). Use as fallback if Wi-Fi fails or for rehearsal.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>Dr. Fabio Andrés Parra-Martínez</strong><br>
+    Assistant Teaching Professor · Mississippi State University · College of Education
+    <div class="cite">
+      CARE Framework · Polyhedron Model of Wisdom (Karami, Ghahremani, Parra-Martínez, Gentry) · Self-Determination Theory (Deci &amp; Ryan) · Chatbot typology (Lindgren, 2024)
+    </div>
+  </div>
+
+</div>
+<script>
+  if (new URLSearchParams(window.location.search).get('presenter') === '1') {
+    document.getElementById('presenterSection').style.display = '';
+  }
+</script>
+</body>
+</html>

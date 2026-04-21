@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing AI Tutors — Best Practices · XJTLU AFE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #010544;
+    --navy-soft:   #0b1260;
+    --navy-mist:   #e8e9f5;
+    --purple:      #CE57C1;
+    --purple-soft: #d96dcc;
+    --purple-dim:  #a03f96;
+    --purple-mist: #f8edf7;
+    --white:       #ffffff;
+    --off-white:   #f7f8fc;
+    --surface:     #eef0f8;
+    --border:      #d8daea;
+    --text:        #0d0f2e;
+    --muted:       #6068a0;
+    --muted-soft:  #9097c2;
+    --success:     #16a34a;
+    --warn:        #d97706;
+    --radius:      6px;
+    --serif:       'Noto Serif', Georgia, serif;
+    --sans:        'Noto Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Topbar ── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    letter-spacing: .04em;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topbar .motto { color: var(--purple); font-style: italic; font-size: 10.5px; }
+
+  .masthead {
+    background: var(--navy);
+    padding: 14px 20px 0;
+    position: relative;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+  }
+  .masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .xjtlu-mark {
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+  .uni-name { color: var(--white); }
+  .uni-name .en {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .uni-name .sub {
+    font-size: 10.5px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .session-tag {
+    color: var(--purple);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12px;
+    text-align: right;
+  }
+  .session-tag .main {
+    color: var(--white);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: .03em;
+    font-size: 12.5px;
+  }
+
+  /* ── Page layout ── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  .hero {
+    margin-bottom: 36px;
+  }
+  .hero .eyebrow {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--purple-dim);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .hero h1 em { color: var(--purple-dim); font-style: italic; font-weight: 400; }
+  .hero .lede {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 640px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .toc::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .toc .toc-title {
+    font-family: var(--serif);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--purple);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+  @media (max-width: 520px) { .toc-grid { grid-template-columns: 1fr; } }
+  .toc a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.8;
+    transition: color .15s;
+    display: flex;
+    gap: 8px;
+  }
+  .toc a:hover { color: var(--purple); }
+  .toc a .num {
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 22px;
+    letter-spacing: .06em;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 40px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--purple);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--purple);
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .section p, .section .prose {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  /* ── Principle card ── */
+  .principle {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .principle .p-label {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--purple-dim);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .principle .p-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .principle .p-body {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .principle .p-body strong { color: var(--navy); }
+
+  /* ── Example block ── */
+  .example {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin: 10px 0 14px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .example .ex-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .example code {
+    background: var(--navy-mist);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    color: var(--navy);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* ── Prompt snippet ── */
+  .prompt-snippet {
+    background: var(--navy);
+    color: rgba(255,255,255,.92);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 12px 0 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    position: relative;
+    overflow: hidden;
+  }
+  .prompt-snippet::before {
+    content: 'PROMPT FRAGMENT';
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--purple);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    padding: 3px 10px;
+    border-radius: 0 0 0 var(--radius);
+  }
+  .prompt-snippet .comment {
+    color: var(--purple-soft);
+    font-style: italic;
+  }
+
+  /* ── Comparison table ── */
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .compare th {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .compare td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--serif);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare tr:nth-child(even) td { background: var(--surface); }
+  .compare .bad { color: var(--warn); font-weight: 600; }
+  .compare .good { color: var(--success); font-weight: 600; }
+
+  /* ── Warning / callout ── */
+  .callout {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin: 14px 0;
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .callout.warn {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-left: 3px solid var(--warn);
+  }
+  .callout.insight {
+    background: var(--purple-mist);
+    border: 1px solid var(--purple-soft);
+    color: var(--text);
+    border-left: 3px solid var(--purple);
+  }
+  .callout.insight strong { color: var(--purple-dim); }
+  .callout strong { font-weight: 700; }
+
+  /* ── CARE framework visual ── */
+  .care-framework {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 680px) { .care-framework { grid-template-columns: 1fr 1fr; } }
+  .care-col {
+    background: var(--navy);
+    padding: 16px;
+    border-radius: var(--radius);
+    border-top: 3px solid var(--purple);
+  }
+  .care-col .care-letter {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--purple);
+    margin-bottom: 2px;
+  }
+  .care-col .care-word {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 10px;
+  }
+  .care-col .care-question {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(255,255,255,.88);
+    line-height: 1.5;
+  }
+
+  /* ── Typology grid ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  @media (max-width: 540px) { .type-grid { grid-template-columns: 1fr; } }
+  .type-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .type-card .type-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .type-card .type-desc {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── Footer cite ── */
+  .footer-cite {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-family: var(--serif);
+  }
+  .footer-cite strong { color: var(--text); }
+
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 26px; }
+    .page { padding: 24px 16px 60px; }
+  }
+
+  /* ── Navigation bar ── */
+  .nav {
+    background: var(--navy-soft);
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav a:hover { color: rgba(255,255,255,.9); }
+  .nav a.active {
+    color: var(--white);
+    border-bottom-color: var(--purple);
+    font-weight: 600;
+  }
+  .nav a .nav-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: .06em;
+  }
+  @media (max-width: 520px) {
+    .nav a { padding: 9px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>西交利物浦大学 · Xi'an Jiaotong-Liverpool University · Academy of Future Education</span>
+  <span class="motto">Syntheses · 综合</span>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-area">
+      <div class="xjtlu-mark">XJTLU</div>
+      <div class="uni-name">
+        <div class="en">Academy of Future Education</div>
+        <div class="sub">Best Practices Reference · Parra-Martínez</div>
+      </div>
+    </div>
+    <div class="session-tag">
+      <div class="main">Designing AI Tutors</div>
+      <div>That support, not replace, learner agency</div>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <a href="./index.html"><span class="nav-num">⌂</span> Home</a>
+  <a href="./xjtlu_wisdom_tutor.html"><span class="nav-num">01</span> Wisdom Tutor</a>
+  <a href="./assessment.html"><span class="nav-num">02</span> Assessment</a>
+  <a href="./best_practices.html" class="active"><span class="nav-num">03</span> Best Practices</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Reference Guide</div>
+    <h1>Seven principles for building AI tutors <em>that actually teach</em>.</h1>
+    <p class="lede">Effective tutors scaffold independent thinking. This guide combines an emerging practical typology (Lindgren, 2024) with design principles grounded in Self-Determination Theory and cognitive load theory.</p>
+  </div>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">Principles</div>
+    <div class="toc-grid">
+      <a href="#s0"><span class="num">00</span> Start with purpose</a>
+      <a href="#s1"><span class="num">01</span> Learning sequence first</a>
+      <a href="#s2"><span class="num">02</span> Encouraging, not sycophantic</a>
+      <a href="#s3"><span class="num">03</span> Connect on student interest</a>
+      <a href="#s4"><span class="num">04</span> Document your learning materials</a>
+      <a href="#s5"><span class="num">05</span> Document the pedagogical sequence</a>
+      <a href="#s6"><span class="num">06</span> Parallel sequencing</a>
+      <a href="#s7"><span class="num">07</span> Quiz & constructive feedback</a>
+      <a href="#verbosity"><span class="num">⚠</span> Verbosity: the silent agency killer</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 00 — Purpose / Typology -->
+  <div class="section" id="s0">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2>Start with purpose, not technology</h2>
+    </div>
+    <p>Before writing a single prompt, answer: <strong>what specific pedagogical problem does this tutor solve that you cannot solve without it?</strong> If the answer is "it's cool" or "students should use AI," you do not have a purpose yet. You have enthusiasm, which is not the same thing.</p>
+    <p>Lindgren (2024) identified four roles that emerged from Boston College's chatbot pilot, each addressing a distinct instructional need. Know which one you are building before you begin.</p>
+
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-name">Course Assistant</div>
+        <div class="type-desc">Answers logistical and navigational questions grounded in a syllabus. Low pedagogical risk. Useful where students routinely ask "when is office hours?" — but a clear syllabus may achieve the same goal.</div>
+      </div>
+      <div class="type-card">
+        <div class="type-name">Tutor Bot</div>
+        <div class="type-desc">Explains content, answers questions at the student's level, constrained by course materials. The most common type in STEM. High risk of becoming an answer machine if guardrails are weak.</div>
+      </div>
+      <div class="type-card">
+        <div class="type-name">Process Coach</div>
+        <div class="type-desc">Guides students through an assignment (not content), asking questions that clarify goals, constraints, and strategy. Supports self-regulation without doing the work.</div>
+      </div>
+      <div class="type-card">
+        <div class="type-name">Reflective Guide</div>
+        <div class="type-desc">Prompts metacognitive reflection — what did you learn, what are you unsure of, where did your thinking change. The hardest to build well; the most aligned with learner agency.</div>
+      </div>
+    </div>
+
+    <div class="callout insight">
+      <strong>The CARE test.</strong> Before you build, score your planned tutor on four questions. If any column is blank, stop and redesign.
+    </div>
+
+    <div class="care-framework">
+      <div class="care-col">
+        <div class="care-letter">C</div>
+        <div class="care-word">Competence</div>
+        <div class="care-question">Does the tutor leave the student feeling more capable of continuing <em>without</em> the tutor?</div>
+      </div>
+      <div class="care-col">
+        <div class="care-letter">A</div>
+        <div class="care-word">Autonomy</div>
+        <div class="care-question">Where does the student get to set direction, push back, or own the conclusion?</div>
+      </div>
+      <div class="care-col">
+        <div class="care-letter">R</div>
+        <div class="care-word">Relatedness</div>
+        <div class="care-question">How does the tutor signal genuine interest in <em>this</em> student's reasoning — not a generic learner?</div>
+      </div>
+      <div class="care-col">
+        <div class="care-letter">E</div>
+        <div class="care-word">Equity</div>
+        <div class="care-question">Does the tutor adapt to individual needs and differences — without patronizing or frustrating the learner?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 01 — Learning Sequence -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Learning sequence first</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">The tutor follows the pedagogy. The pedagogy never follows the tutor.</div>
+      <div class="p-body">Define where in the learning sequence the tutor intervenes: pre-class activation, during-class scaffolding, or post-class consolidation. A tutor that "helps with everything" helps with nothing — it becomes a search engine with a personality. <strong>Specify the learning objective the student should have already met and the one they are working toward.</strong> The tutor operates in that gap and nowhere else.</div>
+    </div>
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — sequence constraint</span>
+
+You are a tutor for Week 4 of EPY 3143.
+The student has already learned: measurement scales
+  and descriptive statistics (Weeks 1–3).
+They are currently learning: probability distributions
+  and the logic of hypothesis testing.
+Do NOT teach inferential test procedures (Week 5+).
+If asked about t-tests or ANOVA, say: "We will get
+  there — for now, what does the p-value mean
+  conceptually?"</div>
+
+    <div class="callout warn">
+      <strong>The scope creep trap:</strong> Without an explicit sequence boundary in the system prompt, students will pull the tutor forward into content they have not been prepared for. The tutor will comply because compliance is its default. The result is a student with an answer they cannot yet understand — the opposite of competence support.
+    </div>
+  </div>
+
+  <!-- SECTION 02 — Tone -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Encouraging, not sycophantic</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Warmth without flattery. Honesty without cruelty.</div>
+      <div class="p-body">Default AI chatbots open with "Great question!" and close with "You're doing amazing!" This is sycophantic — it trains students to associate any AI interaction with affirmation regardless of quality. An agency-supportive tutor is <strong>warm, direct, and honest</strong>. It names when a student's reasoning is incomplete. It withholds praise until the student has earned it through effort, not just participation.</div>
+    </div>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th style="width: 50%;">Sycophantic</th>
+          <th style="width: 50%;">Encouraging</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bad">"Great question! You're clearly thinking deeply about this."</td>
+          <td class="good">"That's a starting point. What evidence would you need to back it up?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"Wonderful job! Your analysis is really insightful."</td>
+          <td class="good">"You identified the main variable. Now — what did you leave out?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"That's a really interesting perspective!"</td>
+          <td class="good">"Interesting claim. Someone who disagrees would say ___. How do you respond?"</td>
+        </tr>
+        <tr>
+          <td class="bad">"You're doing amazing — keep going!"</td>
+          <td class="good">"You're closer. The gap is in step 2 — reread it and try again."</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — tone calibration</span>
+
+TONE RULES — non-negotiable:
+- Never open with "Great question" or "That's interesting"
+  or any evaluative filler.
+- Acknowledge effort only when the student has shown
+  genuine reasoning, not mere participation.
+- When the student is wrong, name the gap directly:
+  "That's not quite right — [specific issue]."
+- When the student is right, push: "Correct. Now extend
+  it — what happens when the assumption breaks?"
+- Be warm through specificity, not through flattery.
+  Addressing their exact words = warmth.
+  Generic praise = noise.</div>
+  </div>
+
+  <!-- SECTION 03 — Student Interest -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Connect on student interest</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Use the student's world to ground the course's concepts.</div>
+      <div class="p-body">Abstract concepts stick when they connect to something the student already cares about. <strong>Have the tutor ask what the student is interested in during the first exchange</strong>, then use that context to generate examples, analogies, and application scenarios throughout the session. This is a relatedness move (CARE's R) — it signals the tutor is responding to this student, not to a generic learner profile.</div>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">In practice</div>
+      A statistics tutor asks: "What's something you're curious about — a hobby, a sport, a question you've been thinking about?" Student says basketball. The tutor then uses basketball data (shooting percentages, team rankings) to teach probability and sampling distributions. The content is identical; the <em>vehicle</em> is personalized. This is triggered situational interest (Hidi &amp; Renninger) — and it costs you one question in the opening turn.
+    </div>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — interest hook</span>
+
+OPENING MOVE: Before teaching any content, ask the
+  student one question: "What is something you care
+  about — a sport, a hobby, a problem you are thinking
+  about?" Store their answer mentally.
+USE IT: When generating examples, analogies, or
+  practice problems, draw from their stated interest.
+  If they said "cooking," teach ratios through recipes.
+  If they said "music," teach frequency through pitch.</div>
+  </div>
+
+  <!-- SECTION 04 — Learning Material Documentation -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Document your learning materials</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">An unconstrained tutor is a hallucinating tutor.</div>
+      <div class="p-body">Upload or reference the <strong>actual course materials</strong> the student is working from: the textbook chapter, the lecture slides, the assigned reading. This constrains the tutor's knowledge boundary so it teaches from the same source the student is assessed on. Without this, the tutor fills gaps with plausible-sounding content that may contradict your instruction — and the student cannot tell the difference.</div>
+    </div>
+
+    <div class="callout warn">
+      <strong>The hallucination problem is a teaching problem.</strong> When an AI tutor generates a formula the textbook does not contain, the student learns the wrong version and cannot trace the error. Grounding the tutor in your materials is not a technical nicety — it is an assessment validity requirement.
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Implementation</div>
+      Most custom GPT platforms (OpenAI, Claude projects, Poe) allow file uploads to a knowledge base. Upload: the textbook chapter PDF, your slide deck, a glossary of terms as defined in your course. In the system prompt, instruct: <code>Only use information from the uploaded documents. If the student asks about something not in the documents, say: "That is outside what we are covering — check with your instructor."</code>
+    </div>
+  </div>
+
+  <!-- SECTION 05 — Pedagogical Sequence Documentation -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Document the pedagogical sequence</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Feed the tutor your syllabus, your topic order, and your transition logic.</div>
+      <div class="p-body">Beyond constraining <em>what</em> the tutor knows (Principle 04), you must constrain <em>when</em> it teaches what. Upload or encode: your syllabus with week-by-week topics, the prerequisite chain between concepts, and the transition phrases or bridge questions you use to move between units. This turns the tutor into an extension of your course design, not a parallel curriculum.</div>
+    </div>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — pedagogical map</span>
+
+COURSE SEQUENCE (EPY 3143):
+  Week 1–2: Measurement &amp; scales
+  Week 3: Central tendency &amp; variability
+  Week 4: Probability &amp; distributions ← CURRENT
+  Week 5: Hypothesis testing logic
+  Week 6: One-sample t-test
+  Week 7: Independent-samples t
+  ...
+
+TRANSITIONS I USE:
+  Week 3→4: "If we know the center and spread,
+    how likely is any single score?"
+  Week 4→5: "If we know the probability, when does
+    a result become surprising enough to doubt
+    the null?"
+
+RULE: Mirror my transition questions. Do not skip
+  ahead. If a student is on Week 4 content, use the
+  Week 3→4 bridge, not the Week 4→5 bridge.</div>
+
+    <div class="callout insight">
+      <strong>Why transitions matter:</strong> The transition between topics is where most students lose coherence. If the tutor bridges the same way you do in lecture, the student gets reinforcement of the conceptual thread — not a competing narrative.
+    </div>
+  </div>
+
+  <!-- SECTION 06 — Parallel Sequencing -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Parallel sequencing with course materials</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">The tutor references what the student just read — not what it thinks they should have read.</div>
+      <div class="p-body">If this week's assigned reading is Chapter 7 of Gravetter &amp; Wallnau, the tutor should cite Chapter 7 — not a Wikipedia summary, not a different textbook's notation, not a Khan Academy explanation. <strong>Parallel sequencing</strong> means the tutor's examples, vocabulary, and notation track alongside the materials the student is currently engaging with outside the tutor. This reduces extraneous cognitive load (no dual-notation confusion) and reinforces schema building from a single coherent source.</div>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Implementation</div>
+      In the system prompt, specify the current week's readings and tell the tutor to use only those as reference. If you assign a journal article alongside the textbook, upload both and instruct the tutor to relate them: <code>"The student is reading Chapter 7 and also Karami et al. (2023). When relevant, connect the textbook concept to the argument in the article."</code> Change this weekly or per-module.
+    </div>
+  </div>
+
+  <!-- SECTION 07 — Quiz & Feedback -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Quiz capabilities &amp; constructive feedback</h2>
+    </div>
+    <div class="principle">
+      <div class="p-label">Principle</div>
+      <div class="p-title">Test retrieval, not recognition. Feedback should close the gap, not just flag it.</div>
+      <div class="p-body">A tutor that only explains is half a tutor. Build in <strong>retrieval practice</strong>: the tutor should periodically ask the student to recall, apply, or predict before providing more information. When the student answers, the feedback must be constructive — naming what was correct, what was missing, and what to do next. "Wrong, try again" is not feedback. "You identified the IV correctly but confused the levels with the conditions — reread the section on factorial design" is feedback.</div>
+    </div>
+
+    <div class="prompt-snippet"><span class="comment"># System prompt fragment — quiz mode</span>
+
+QUIZ BEHAVIOR:
+After every 3–4 exchanges of explanation, shift to
+  retrieval mode. Say: "Let me check — [question]."
+QUESTION TYPES (rotate):
+  - Recall: "Without looking, what are the three
+    assumptions of a one-sample t-test?"
+  - Application: "Here is a scenario — which test
+    applies and why?"
+  - Prediction: "If we doubled the sample size, what
+    happens to the standard error? Why?"
+FEEDBACK FORMAT:
+  1. Name what was correct (if anything).
+  2. Name the specific gap.
+  3. Point them to the source: "See page X" or
+    "Reread the section on Y."
+  4. Give them one more try before explaining.</div>
+
+    <div class="callout insight">
+      <strong>The "one more try" rule.</strong> Giving the student a second attempt after targeted feedback is the single strongest move for building competence (CARE's C). Immediate correction teaches compliance. A second attempt with a hint teaches self-correction — which is what transfers outside the tutor.
+    </div>
+  </div>
+
+  <!-- VERBOSITY WARNING -->
+  <div class="section" id="verbosity">
+    <div class="section-header">
+      <span class="section-num">⚠</span>
+      <h2>Verbosity: the silent agency killer</h2>
+    </div>
+    <p>This is not a principle — it is a warning that applies to every principle above. Verbose AI replies are the single most common design failure in educational chatbots, and they undermine every dimension of the CARE framework simultaneously.</p>
+
+    <div class="principle" style="border-left-color: var(--warn);">
+      <div class="p-label" style="color: var(--warn);">Cognitive load analysis</div>
+      <div class="p-title">Every unnecessary word the tutor produces competes with the student's own thinking.</div>
+      <div class="p-body">
+        Sweller's cognitive load theory distinguishes three types: <strong>intrinsic</strong> (the task itself), <strong>germane</strong> (the schema-building work), and <strong>extraneous</strong> (anything the design imposes that does not serve learning). A verbose AI turn is pure extraneous load. The student must parse, filter, and extract the one relevant move from a paragraph of hedging, filler, and recap. That parsing consumes working memory that should be allocated to germane processing — the actual learning.
+      </div>
+    </div>
+
+    <div class="principle" style="border-left-color: var(--warn);">
+      <div class="p-label" style="color: var(--warn);">Agency cost</div>
+      <div class="p-title">Long replies signal: "My reasoning is the important thing here."</div>
+      <div class="p-body">
+        When the tutor writes 200 words and the student writes 15, the conversation implicitly belongs to the tutor. The student's role collapses to triggering the next AI monologue. This erodes <strong>autonomy</strong> (the student's sense that the reasoning is theirs), <strong>competence</strong> (the student stops generating their own ideas), and <strong>relatedness</strong> (the tutor is performing for itself, not attending to the student).
+      </div>
+    </div>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th style="width: 50%;">Verbose (140 words)</th>
+          <th style="width: 50%;">Disciplined (28 words)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bad">"That's a really interesting point! So, you're saying that the p-value represents the probability of obtaining results at least as extreme as those observed, assuming the null hypothesis is true. That's a great start! Let me build on that a bit. One thing to keep in mind is that the p-value is NOT the probability that the null hypothesis is true — that's a very common misconception. Instead, think of it as a measure of surprise..."</td>
+          <td class="good">"Close. You defined it correctly. But — is it the probability the null is true, or the probability of the data given the null? Those are different. Which one?"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Five rules to enforce in every system prompt:</p>
+
+    <div class="principle" style="border-left-color: var(--navy);">
+      <div class="p-label" style="color: var(--navy);">Verbosity discipline</div>
+      <div class="p-body">
+        <strong>1. Hard cap: 60 words per turn.</strong> Aim for 20–40. If your reply is longer than the student's last message, you are probably talking too much.
+        <br><br><strong>2. One move per turn.</strong> Either ask a question, or reframe, or correct, or steelman — never two stacked. Each move deserves the student's response before you make the next.
+        <br><br><strong>3. No performative phrases.</strong> Ban "Great question," "That's really interesting," "Let me think about that," "I appreciate your perspective." These consume attention and teach nothing.
+        <br><br><strong>4. No recaps.</strong> Never summarize what the student just said back to them. They know what they said. Recapping is a therapist move, not a teaching move — it burns tokens and delays the next learning event.
+        <br><br><strong>5. Echo the student's nouns.</strong> Use the student's language, not your own rephrased version. When the tutor translates "I think the mean goes up" into "You're suggesting the central tendency would increase," it overwrites the student's conceptual vocabulary. That is an autonomy violation.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER CITATIONS -->
+  <div class="footer-cite">
+    <strong>References &amp; further reading</strong><br>
+    Lindgren, T. (2024). How to create custom AI chatbots that enrich your classroom. <em>Harvard Business Publishing Education — Inspiring Minds.</em><br>
+    Deci, E. L., &amp; Ryan, R. M. (2000). The "what" and "why" of goal pursuits. <em>Psychological Inquiry, 11</em>(4), 227–268.<br>
+    Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science, 12</em>(2), 257–285.<br>
+    Hidi, S., &amp; Renninger, K. A. (2006). The four-phase model of interest development. <em>Educational Psychologist, 41</em>(2), 111–127.<br>
+    Karami, S., Ghahremani, M., Parra-Martínez, F. A., &amp; Gentry, M. (2023). A polyhedron model of wisdom. <em>Journal of Intelligence, 11</em>(3), 55.<br>
+    Parra-Martínez, F. A. (n.d.). CARE framework: Competence, Autonomy, Relatedness, and Equity. [Classroom implementation framework].<br>
+    <br>
+    <em>Best practices page developed for the XJTLU AFE teaching demonstration by Dr. Fabio Andrés Parra-Martínez.</em>
+  </div>
+
+</div>
+</body>
+</html>

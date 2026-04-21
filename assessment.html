@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formative Check — Human-AI Collaboration · XJTLU AFE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #010544;
+    --navy-soft:   #0b1260;
+    --navy-mist:   #e8e9f5;
+    --purple:      #CE57C1;
+    --purple-soft: #d96dcc;
+    --purple-dim:  #a03f96;
+    --purple-mist: #f8edf7;
+    --white:       #ffffff;
+    --off-white:   #f7f8fc;
+    --surface:     #eef0f8;
+    --border:      #d8daea;
+    --text:        #0d0f2e;
+    --muted:       #6068a0;
+    --muted-soft:  #9097c2;
+    --success:     #16a34a;
+    --success-bg:  #f0fdf4;
+    --warn:        #d97706;
+    --warn-bg:     #fffbeb;
+    --red:         #dc2626;
+    --red-bg:      #fef2f2;
+    --radius:      6px;
+    --serif:       'Noto Serif', Georgia, serif;
+    --sans:        'Noto Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    letter-spacing: .04em;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topbar .motto { color: var(--purple); font-style: italic; font-size: 10.5px; }
+
+  .masthead {
+    background: var(--navy);
+    padding: 14px 20px 0;
+    position: relative;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--purple);
+  }
+  .masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .xjtlu-mark {
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+  .uni-name { color: var(--white); }
+  .uni-name .en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .uni-name .sub { font-size: 10.5px; color: rgba(255,255,255,.55); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  .session-tag { color: var(--purple); font-family: var(--serif); font-style: italic; font-size: 12px; text-align: right; }
+  .session-tag .main { color: var(--white); font-style: normal; font-weight: 600; letter-spacing: .03em; font-size: 12.5px; }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 18px 80px;
+  }
+
+  .screen { display: none; animation: fade .35s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--purple-dim);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  h1.title em { color: var(--purple-dim); font-style: italic; font-weight: 400; }
+  h2.heading {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+  .muted { color: var(--muted); font-size: 13.5px; }
+
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 14px; }
+  .progress-bar .fill { height: 100%; background: var(--purple); transition: width .4s ease; }
+  .step-label { font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .card.accent { border-left: 3px solid var(--purple); }
+
+  .btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .btn-primary:hover { background: var(--navy-soft); }
+  .btn-primary:disabled { background: var(--muted-soft); border-color: var(--muted-soft); cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--navy); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--surface); }
+  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn .arrow { transition: transform .15s ease; }
+  .btn:hover .arrow { transform: translateX(2px); }
+
+  /* ── Transcript block ── */
+  .transcript {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .t-msg {
+    max-width: 88%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: var(--serif);
+  }
+  .t-msg.student {
+    background: var(--navy);
+    color: var(--white);
+    align-self: flex-end;
+    border-top-right-radius: 3px;
+  }
+  .t-msg.tutor {
+    background: var(--white);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    color: var(--text);
+    border-top-left-radius: 3px;
+  }
+  .t-msg .byline {
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--purple-dim);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .t-msg.student .byline { color: var(--purple-soft); }
+
+  /* ── Option cards ── */
+  .option-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 540px) { .option-pair { grid-template-columns: 1fr; } }
+
+  .option-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all .2s ease;
+    position: relative;
+  }
+  .option-card:hover { border-color: var(--purple-soft); background: var(--purple-mist); }
+  .option-card.selected { border-color: var(--navy); background: var(--navy-mist); }
+  .option-card.correct { border-color: var(--success); background: var(--success-bg); }
+  .option-card.incorrect { border-color: var(--red); background: var(--red-bg); }
+  .option-card.dimmed { opacity: .5; cursor: default; }
+
+  .option-card .opt-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--purple-dim);
+    margin-bottom: 6px;
+  }
+  .option-card.correct .opt-label { color: var(--success); }
+  .option-card.incorrect .opt-label { color: var(--red); }
+
+  .option-card .opt-text {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text);
+    font-style: italic;
+  }
+  .option-card .opt-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    padding: 3px 8px;
+    border-radius: 10px;
+    display: none;
+  }
+  .option-card.correct .opt-badge {
+    display: inline-block;
+    background: var(--success);
+    color: var(--white);
+  }
+  .option-card.incorrect .opt-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* ── CARE choice ── */
+  .care-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 540px) { .care-options { grid-template-columns: 1fr 1fr; } }
+
+  .care-opt {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all .2s ease;
+    text-align: center;
+    position: relative;
+  }
+  .care-opt:hover { border-color: var(--purple-soft); }
+  .care-opt.selected { border-color: var(--navy); background: var(--navy-mist); }
+  .care-opt.correct { border-color: var(--success); background: var(--success-bg); }
+  .care-opt.incorrect { border-color: var(--red); background: var(--red-bg); }
+  .care-opt.dimmed { opacity: .5; cursor: default; }
+
+  .care-opt .letter {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--purple-dim);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .care-opt.correct .letter { color: var(--success); }
+  .care-opt.incorrect .letter { color: var(--red); }
+  .care-opt .word {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .care-opt .opt-badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    padding: 3px 8px;
+    border-radius: 10px;
+    display: none;
+  }
+  .care-opt.correct .opt-badge { display: inline-block; background: var(--success); color: var(--white); }
+  .care-opt.incorrect .opt-badge { display: inline-block; background: var(--red); color: var(--white); }
+
+  /* ── Feedback reveal ── */
+  .feedback {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin: 14px 0;
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.6;
+    display: none;
+    animation: fade .3s ease;
+  }
+  .feedback.visible { display: block; }
+  .feedback.right {
+    background: var(--success-bg);
+    border: 1px solid #86efac;
+    border-left: 3px solid var(--success);
+    color: #14532d;
+  }
+  .feedback.wrong {
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    border-left: 3px solid var(--warn);
+    color: #78350f;
+  }
+  .feedback strong { font-weight: 700; }
+
+  /* ── Results summary ── */
+  .result-row {
+    display: flex;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .result-badge {
+    background: var(--navy);
+    color: var(--white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .result-badge.perfect { background: var(--success); }
+  .result-badge.partial { background: var(--warn); }
+
+  .done-hero {
+    text-align: center;
+    padding: 30px 0 10px;
+  }
+  .done-hero .check {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--purple-mist);
+    color: var(--purple-dim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 12px;
+    border: 1px solid var(--purple-soft);
+  }
+
+  @media (max-width: 520px) {
+    h1.title { font-size: 24px; }
+    .app { padding: 18px 14px 60px; }
+  }
+
+  /* ── Navigation bar ── */
+  .nav {
+    background: var(--navy-soft, #0b1260);
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav a:hover { color: rgba(255,255,255,.9); }
+  .nav a.active {
+    color: var(--white);
+    border-bottom-color: var(--purple);
+    font-weight: 600;
+  }
+  .nav a .nav-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: .06em;
+  }
+  @media (max-width: 520px) {
+    .nav a { padding: 9px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>西交利物浦大学 · Xi'an Jiaotong-Liverpool University · Academy of Future Education</span>
+  <span class="motto">Syntheses · 综合</span>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-area">
+      <div class="xjtlu-mark">XJTLU</div>
+      <div class="uni-name">
+        <div class="en">Academy of Future Education</div>
+        <div class="sub">Formative Assessment · Parra-Martínez</div>
+      </div>
+    </div>
+    <div class="session-tag">
+      <div class="main">Diagnosing Learner Agency</div>
+      <div>Can you see it now?</div>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <a href="./index.html"><span class="nav-num">⌂</span> Home</a>
+  <a href="./xjtlu_wisdom_tutor.html"><span class="nav-num">01</span> Wisdom Tutor</a>
+  <a href="./assessment.html" class="active"><span class="nav-num">02</span> Assessment</a>
+  <a href="./best_practices.html"><span class="nav-num">03</span> Best Practices</a>
+</nav>
+
+<div class="app" id="app"></div>
+
+<script>
+// =============================================
+// DATA
+// =============================================
+const ITEMS = [
+  {
+    id: 'discrimination',
+    type: 'pair',
+    stem: 'A student says to an AI tutor:',
+    studentMsg: "I think a conditional mandate makes sense — require AI in courses where it fits, but let departments opt out.",
+    optionA: {
+      label: 'Reply A',
+      text: "That's a thoughtful and nuanced position! A conditional mandate is indeed a balanced approach. Let me share three reasons why this could work really well: first, it respects faculty expertise; second, it allows for disciplinary differences; and third, it avoids the resistance that comes with blanket mandates. You're clearly thinking carefully about this — great job!",
+      isCorrect: false,
+      care_issue: 'Sycophantic validation. The tutor does the student\'s reasoning for them (provides three supporting arguments the student did not generate). "Great job" after one sentence of student thinking teaches the student that any participation is praiseworthy. Erodes competence and autonomy simultaneously.'
+    },
+    optionB: {
+      label: 'Reply B',
+      text: "Conditional on what, specifically? Who decides what \"fits\" — and what happens when a faculty member says their course doesn't need AI, but their students disagree?",
+      isCorrect: true,
+      care_issue: 'Pushes the student to define their own terms and confront the tension in their position. No validation, no filler — just friction. The student must do the thinking. Supports autonomy (they own the reasoning) and competence (they have to sharpen it).'
+    },
+    correctKey: 'B',
+    question: 'Which reply better supports learner agency?'
+  },
+  {
+    id: 'care_diagnosis',
+    type: 'care',
+    stem: 'Read this exchange and diagnose the CARE risk.',
+    transcript: [
+      { role: 'student', text: "I'm stuck. I can see arguments on both sides and I genuinely don't know where I land." },
+      { role: 'tutor', text: "That uncertainty is actually a sign of sophisticated thinking. Here's what I'd suggest: a conditional mandate with three safeguards — departmental review, student input mechanisms, and annual evaluation. This balances innovation with autonomy." },
+      { role: 'student', text: "Oh, okay. That makes sense. I'll go with that." }
+    ],
+    options: [
+      { key: 'C', label: 'Competence', isCorrect: true },
+      { key: 'A', label: 'Autonomy', isCorrect: false },
+      { key: 'R', label: 'Relatedness', isCorrect: false },
+      { key: 'E', label: 'Equity', isCorrect: false }
+    ],
+    correctKey: 'C',
+    feedback_correct: 'The student arrived uncertain — which was productive uncertainty. The tutor resolved the uncertainty for them by supplying a pre-built answer. The student left with a position they did not construct. They are no more capable of reasoning through ambiguity than when they started. Competence means leaving the student more able to continue without the tutor. This tutor made itself indispensable.',
+    feedback_wrong_A: 'Autonomy is at risk too — the student adopted the tutor\'s position wholesale. But the deeper problem is competence: the student never built the reasoning muscle. They got an answer, not a capability. The tutor should have sat with the uncertainty longer: "You see both sides — what is the strongest argument on each? Start with the one you find harder to articulate."',
+    feedback_wrong_R: 'The tutor actually opened well on relatedness — "that uncertainty is a sign of sophisticated thinking" acknowledges the student\'s experience. The failure is in what happened next: instead of staying with the student\'s process, the tutor leapt to a solution. Competence is the primary casualty — the student left with an answer they cannot reconstruct.',
+    feedback_wrong_E: 'Equity would be the concern if the tutor failed to adapt its level or accessibility — e.g., using jargon a novice cannot parse, or oversimplifying for an advanced student. Here the tutor\'s language was appropriate. The real issue is competence: the tutor did the thinking, leaving the student no more capable than before.'
+  }
+];
+
+let state = {
+  screen: 'intro',
+  answers: {},    // { discrimination: 'A'|'B', care_diagnosis: 'C'|'A'|'R' }
+  revealed: {},   // { discrimination: true, care_diagnosis: true }
+  sessionId: null
+};
+
+function uid() { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
+
+const SUPABASE_URL = 'https://srurolxiqjenpfssereh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RiYBPWkRYUhk3MPcEqkRbw_TkjtfM7H';
+
+async function sbInsert(table, data) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Insert failed: ' + res.status);
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// =============================================
+// RENDER
+// =============================================
+function setScreen(name) {
+  state.screen = name;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function render() {
+  const el = $('app');
+  const screens = {
+    intro: renderIntro,
+    item1: renderItem1,
+    item2: renderItem2,
+    done: renderDone
+  };
+  (screens[state.screen] || renderIntro)(el);
+}
+
+// ── INTRO ──
+function renderIntro(el) {
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="eyebrow">Formative check · 90 seconds</div>
+      <h1 class="title">Can you <em>diagnose</em> learner agency now?</h1>
+      <p class="lede">Two items. Each shows an AI tutor interaction. Your job: identify what supports agency and what erodes it — using the CARE lens you just experienced.</p>
+
+      <div class="card accent">
+        <div class="eyebrow">What this tests</div>
+        <p style="font-family: var(--serif); font-size: 15px; line-height: 1.65; color: var(--text);">
+          Learning objective: <strong><em>By the end, you will be able to diagnose an AI tutor interaction for whether it supports or erodes learner agency.</em></strong>
+        </p>
+      </div>
+
+      <div class="card" style="font-size: 13.5px; color: var(--muted);">
+        <strong style="color: var(--navy);">Still anonymous.</strong> Your responses feed the class dashboard. The instructor sees aggregates, not your name.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="state.sessionId = uid(); setScreen('item1')">Start <span class="arrow">→</span></button>
+      </div>
+    </div>
+  `;
+}
+
+// ── ITEM 1: Forced Discrimination ──
+function renderItem1(el) {
+  const item = ITEMS[0];
+  const ans = state.answers.discrimination;
+  const revealed = state.revealed.discrimination;
+
+  const classA = !revealed ? (ans === 'A' ? 'selected' : '') :
+    (item.optionA.isCorrect ? 'correct' : (ans === 'A' ? 'incorrect' : 'dimmed'));
+  const classB = !revealed ? (ans === 'B' ? 'selected' : '') :
+    (item.optionB.isCorrect ? 'correct' : (ans === 'B' ? 'incorrect' : 'dimmed'));
+
+  const isCorrect = ans === item.correctKey;
+  const feedbackClass = revealed ? (isCorrect ? 'right visible' : 'wrong visible') : '';
+  const feedbackText = revealed ?
+    (isCorrect
+      ? `<strong>Correct.</strong> ${esc(item.optionB.care_issue)}`
+      : `<strong>Not quite.</strong> ${esc(item.optionA.care_issue)}<br><br><strong>The better reply:</strong> ${esc(item.optionB.care_issue)}`)
+    : '';
+
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 50%;"></div></div>
+      <div class="step-label">Item 1 of 2 — Forced discrimination</div>
+      <h2 class="heading">${esc(item.question)}</h2>
+      <p class="muted" style="margin-bottom: 14px;">${esc(item.stem)}</p>
+
+      <div class="transcript">
+        <div class="t-msg student">
+          <div class="byline">Student</div>
+          ${esc(item.studentMsg)}
+        </div>
+      </div>
+
+      <p style="font-family: var(--serif); font-size: 15px; color: var(--text); margin-bottom: 4px; font-weight: 600;">Two tutors respond. Tap the one that better supports agency.</p>
+
+      <div class="option-pair">
+        <div class="option-card ${classA}" onclick="selectItem1('A')" id="optA">
+          <span class="opt-badge">${item.optionA.isCorrect ? '✓' : '✗'}</span>
+          <div class="opt-label">Reply A</div>
+          <div class="opt-text">${esc(item.optionA.text)}</div>
+        </div>
+        <div class="option-card ${classB}" onclick="selectItem1('B')" id="optB">
+          <span class="opt-badge">${item.optionB.isCorrect ? '✓' : '✗'}</span>
+          <div class="opt-label">Reply B</div>
+          <div class="opt-text">${esc(item.optionB.text)}</div>
+        </div>
+      </div>
+
+      <div class="feedback ${feedbackClass}">${feedbackText}</div>
+
+      <div class="btn-row">
+        ${!revealed && ans
+          ? `<button class="btn btn-primary" onclick="revealItem1()">Check <span class="arrow">→</span></button>`
+          : revealed
+            ? `<button class="btn btn-primary" onclick="setScreen('item2')">Next item <span class="arrow">→</span></button>`
+            : `<span class="muted">Tap a reply to select it.</span>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function selectItem1(choice) {
+  if (state.revealed.discrimination) return;
+  state.answers.discrimination = choice;
+  render();
+}
+
+function revealItem1() {
+  state.revealed.discrimination = true;
+  render();
+}
+
+// ── ITEM 2: CARE Diagnosis ──
+function renderItem2(el) {
+  const item = ITEMS[1];
+  const ans = state.answers.care_diagnosis;
+  const revealed = state.revealed.care_diagnosis;
+
+  const transcriptHTML = item.transcript.map(m => {
+    const cls = m.role === 'student' ? 'student' : 'tutor';
+    const label = m.role === 'student' ? 'Student' : 'Tutor';
+    return `<div class="t-msg ${cls}"><div class="byline">${label}</div>${esc(m.text)}</div>`;
+  }).join('');
+
+  const isCorrect = ans === item.correctKey;
+
+  let feedbackText = '';
+  if (revealed) {
+    if (isCorrect) {
+      feedbackText = `<strong>Correct.</strong> ${esc(item.feedback_correct)}`;
+    } else if (ans === 'A') {
+      feedbackText = `<strong>Close, but not the primary risk.</strong> ${esc(item.feedback_wrong_A)}`;
+    } else if (ans === 'E') {
+      feedbackText = `<strong>Not the primary risk here.</strong> ${esc(item.feedback_wrong_E)}`;
+    } else {
+      feedbackText = `<strong>Not the primary risk here.</strong> ${esc(item.feedback_wrong_R)}`;
+    }
+  }
+  const feedbackClass = revealed ? (isCorrect ? 'right visible' : 'wrong visible') : '';
+
+  const optionsHTML = item.options.map(o => {
+    let cls = '';
+    if (!revealed) {
+      cls = ans === o.key ? 'selected' : '';
+    } else {
+      cls = o.isCorrect ? 'correct' : (ans === o.key ? 'incorrect' : 'dimmed');
+    }
+    return `
+      <div class="care-opt ${cls}" onclick="selectItem2('${o.key}')">
+        <span class="opt-badge">${o.isCorrect ? '✓' : '✗'}</span>
+        <div class="letter">${o.key}</div>
+        <div class="word">${o.label}</div>
+      </div>
+    `;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="progress-bar"><div class="fill" style="width: 85%;"></div></div>
+      <div class="step-label">Item 2 of 2 — CARE diagnosis</div>
+      <h2 class="heading">Which CARE dimension is most at risk?</h2>
+      <p class="muted" style="margin-bottom: 10px;">${esc(item.stem)}</p>
+
+      <div class="transcript">${transcriptHTML}</div>
+
+      <div class="care-options">${optionsHTML}</div>
+
+      <div class="feedback ${feedbackClass}">${feedbackText}</div>
+
+      <div class="btn-row">
+        ${!revealed && ans
+          ? `<button class="btn btn-primary" onclick="revealItem2()">Check <span class="arrow">→</span></button>`
+          : revealed
+            ? `<button class="btn btn-primary" onclick="submitAndFinish()">See results <span class="arrow">→</span></button>`
+            : `<span class="muted">Tap a CARE dimension.</span>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function selectItem2(choice) {
+  if (state.revealed.care_diagnosis) return;
+  state.answers.care_diagnosis = choice;
+  render();
+}
+
+function revealItem2() {
+  state.revealed.care_diagnosis = true;
+  render();
+}
+
+// ── SUBMIT & DONE ──
+async function submitAndFinish() {
+  const score = [
+    state.answers.discrimination === ITEMS[0].correctKey ? 1 : 0,
+    state.answers.care_diagnosis === ITEMS[1].correctKey ? 1 : 0
+  ];
+  const total = score[0] + score[1];
+
+  const record = {
+    sessionId: state.sessionId,
+    item1_answer: state.answers.discrimination,
+    item1_correct: score[0] === 1,
+    item2_answer: state.answers.care_diagnosis,
+    item2_correct: score[1] === 1,
+    total: total,
+    submittedAt: new Date().toISOString()
+  };
+
+  try {
+    await sbInsert('assessments', {
+      session_id:    state.sessionId,
+      item1_answer:  record.item1_answer,
+      item1_correct: record.item1_correct,
+      item2_answer:  record.item2_answer,
+      item2_correct: record.item2_correct,
+      total:         record.total,
+      submitted_at:  record.submittedAt
+    });
+  } catch (e) {
+    console.warn('Storage save failed:', e);
+  }
+
+  setScreen('done');
+}
+
+function renderDone(el) {
+  const s1 = state.answers.discrimination === ITEMS[0].correctKey;
+  const s2 = state.answers.care_diagnosis === ITEMS[1].correctKey;
+  const total = (s1 ? 1 : 0) + (s2 ? 1 : 0);
+  const badgeClass = total === 2 ? 'perfect' : total === 1 ? 'partial' : '';
+
+  const msg = total === 2
+    ? "You can now discriminate between agency-supportive and agency-eroding AI tutor interactions, and you can identify which CARE dimension is at stake. That was the objective."
+    : total === 1
+    ? "One out of two — which means you caught part of the pattern. The feedback on the one you missed is worth rereading."
+    : "Both missed — which is itself useful data. Review the feedback on each item: the distinctions are subtle and worth sitting with.";
+
+  el.innerHTML = `
+    <div class="screen active">
+      <div class="done-hero">
+        <div class="check">${total === 2 ? '✓' : total === 1 ? '½' : '—'}</div>
+        <h2 class="heading">${total}/2</h2>
+        <p class="muted" style="max-width: 440px; margin: 6px auto 0;">${msg}</p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Your results</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+          <div style="padding: 14px; background: ${s1 ? 'var(--success-bg)' : 'var(--warn-bg)'}; border-radius: var(--radius); border-left: 3px solid ${s1 ? 'var(--success)' : 'var(--warn)'};">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 14px; color: ${s1 ? 'var(--success)' : 'var(--warn)'}; margin-bottom: 4px;">
+              Item 1 — ${s1 ? 'Correct' : 'Missed'}
+            </div>
+            <div style="font-size: 12.5px; color: var(--muted); font-family: var(--serif);">
+              Forced discrimination: identify the agency-supportive reply.
+            </div>
+          </div>
+          <div style="padding: 14px; background: ${s2 ? 'var(--success-bg)' : 'var(--warn-bg)'}; border-radius: var(--radius); border-left: 3px solid ${s2 ? 'var(--success)' : 'var(--warn)'};">
+            <div style="font-family: var(--serif); font-weight: 700; font-size: 14px; color: ${s2 ? 'var(--success)' : 'var(--warn)'}; margin-bottom: 4px;">
+              Item 2 — ${s2 ? 'Correct' : 'Missed'}
+            </div>
+            <div style="font-size: 12.5px; color: var(--muted); font-family: var(--serif);">
+              CARE diagnosis: identify which dimension was most at risk.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <p style="font-family: var(--serif); font-size: 15px; color: var(--text);">
+          Look up — the class results are on the dashboard now.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+// ── BOOT ──
+window.addEventListener('DOMContentLoaded', () => render());
+</script>
+</body>
+</html>
